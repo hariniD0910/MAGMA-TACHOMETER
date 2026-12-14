@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>MAGMA TACHOMETER — Coupled Flywheel Physics Tests</title>
+  <style>
+    body {
+      font-family: Consolas, "Courier New", monospace;
+      background: #120c0a;
+      color: #f4e6d8;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .pass {
+      color: #7ee787;
+    }
+
+    .fail {
+      color: #ff7b72;
+    }
+
+    h1 {
+      color: #f0b66d;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>MAGMA TACHOMETER — Automated Physics & Lifecycle Tests</h1>
+  <pre id="output">Running tests...</pre>
+  <script type="module">
+    import { runCoreSystemsTests } from './coreSystemsTests.js';
+    import { runCoupledFlywheelTests } from './coupledFlywheelTests.js';
+    import { runBasaltVentTests } from './basaltVentTests.js';
+    import { runShadowTests } from './shadowTests.js';
+    import { runHudFeedbackTests } from './hudFeedbackTests.js';
+    import { runLevel1Tests } from './level1Tests.js';
+    import { runLevel2Tests } from './level2Tests.js';
+    import { runLevel3Tests } from './level3Tests.js';
+    import { runLevel4Tests } from './level4Tests.js';
+    import { runLevel5Tests } from './level5Tests.js';
+    import { runAnimationEffectsTests } from './animationEffectsTests.js';
+    import { runAudioTests } from './audioTests.js';
+    import { runProgressionTests } from './progressionTests.js';
+
+    const core = runCoreSystemsTests();
+    const flywheel = runCoupledFlywheelTests();
+    const vent = runBasaltVentTests();
+    const shadow = runShadowTests();
+    const hud = runHudFeedbackTests();
+    const level1 = runLevel1Tests();
+    const level2 = runLevel2Tests();
+    const level3 = runLevel3Tests();
+    const level4 = runLevel4Tests();
+    const level5 = runLevel5Tests();
+    const anim = runAnimationEffectsTests();
+    const audio = runAudioTests();
+    const prog = runProgressionTests();
+
+    const format = (r) => `${r.passed ? '[PASS]' : '[FAIL]'} ${r.name}${r.error ? ` — ${r.error}` : ''}`;
+    const allResults = [
+      '=== Core Systems, Isometric, Navigation & RPM (Systems 1-7) ===',
+      ...core.results.map(format),
+      '',
+      '=== Coupled Flywheel Physics (Phase 7) ===',
+      ...flywheel.results.map(format),
+      '',
+      '=== Basalt Vent Lifecycle (Phase 8) ===',
+      ...vent.results.map(format),
+      '',
+      '=== Exact 3-Second Shadow (Phase 9) ===',
+      ...shadow.results.map(format),
+      '',
+      '=== HUD, Pause & Feedback (Phase 10) ===',
+      ...hud.results.map(format),
+      '',
+      '=== Level 1: Infernal Kingdom (Phase 11) ===',
+      ...level1.results.map(format),
+      '',
+      '=== Level 2: Ashen Rift Valley (Phase 12) ===',
+      ...level2.results.map(format),
+      '',
+      '=== Level 3: Obsidian Clockwork Empire (Phase 13) ===',
+      ...level3.results.map(format),
+      '',
+      '=== Level 4: Shattered Magma Highlands (Phase 14) ===',
+      ...level4.results.map(format),
+      '',
+      '=== Level 5: Primordial Caldera (Phase 15) ===',
+      ...level5.results.map(format),
+      '',
+      '=== Animation & Visual Effects (Phase 16) ===',
+      ...anim.results.map(format),
+      '',
+      '=== Sound Design & Settings (Phase 17) ===',
+      ...audio.results.map(format),
+      '',
+      '=== Progression & Save System (Phase 18) ===',
+      ...prog.results.map(format),
+    ];
+
+    const total = core.total + flywheel.total + vent.total + shadow.total + hud.total + level1.total + level2.total + level3.total + level4.total + level5.total + anim.total + audio.total + prog.total;
+    const passed = core.passed + flywheel.passed + vent.passed + shadow.passed + hud.passed + level1.passed + level2.passed + level3.passed + level4.passed + level5.passed + anim.passed + audio.passed + prog.passed;
+    const failed = core.failed + flywheel.failed + vent.failed + shadow.failed + hud.failed + level1.failed + level2.failed + level3.failed + level4.failed + level5.failed + anim.failed + audio.failed + prog.failed;
+    allResults.push('', `Total Summary: ${passed}/${total} passed, ${failed} failed`);
+
+    document.title = `${failed === 0 ? 'PASS' : 'FAIL'} (${passed}/${total}) - MAGMA TACHOMETER Tests`;
+
+    const out = document.getElementById('output');
+    out.textContent = allResults.join('\n');
+    out.className = failed === 0 ? 'pass' : 'fail';
+  </script>
+</body>
+
+</html>
