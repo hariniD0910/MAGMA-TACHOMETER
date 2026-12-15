@@ -177,13 +177,13 @@ MAGMA_TACHOMETER/
 
 ## How to Launch the Game
 
-1. Place the five approved level background images in `assets/images/`:
-   - `assets/images/level-1.png`
-   - `assets/images/level-2.png`
-   - `assets/images/level-3.png`
-   - `assets/images/level-4.png`
-   - `assets/images/level-5.png`
-   *(If any image is missing, the game will still run and clearly report the missing path.)*
+1. The five level background images are included in `assets/images/`:
+   - `assets/images/level-1.png` — Infernal Kingdom
+   - `assets/images/level-2.png` — Ashen Rift Valley
+   - `assets/images/level-3.png` — Obsidian Clockwork Empire
+   - `assets/images/level-4.png` — Shattered Magma Highlands
+   - `assets/images/level-5.png` — Primordial Caldera
+   If you replace an image, keep the same filename so the paths in `config.js` continue to work.
 2. Serve the project over HTTP (required for ES modules):
    ```powershell
    python -m http.server 8123
