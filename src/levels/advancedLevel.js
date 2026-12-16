@@ -28,26 +28,35 @@ export class AdvancedLevelController {
   update(dt, gameState) {
     if (this.outcome !== LEVEL_OUTCOME.PLAYING || dt <= 0) return;
 
-    const { machineManager, heatSystem, rpmConfig } = gameState;
+    const { machineManager, rpmConfig } = gameState;
     const machines = machineManager.getAllMachines();
     const allActive = machines.length > 1 && machines.every((machine) => machine.active && !machine.locked);
-    const allInBand = machines.length > 1 && machines.every((machine) => {
-      const wheel = machineManager.flywheelSystem.getFlywheel(machine.id);
-      return wheel && wheel.currentRpm >= rpmConfig.NORMAL_MIN && wheel.currentRpm <= rpmConfig.NORMAL_MAX;
-    });
+    const wheelStates = machines.map((machine) => machineManager.flywheelSystem.getFlywheel(machine.id));
+    const anyWheelCritical = wheelStates.some((wheel) =>
+      !wheel || wheel.heat >= 100 || wheel.currentRpm >= rpmConfig.CRITICAL
+    );
+    const allInBand = machines.length > 1 && wheelStates.every((wheel) =>
+      wheel &&
+      wheel.currentRpm >= rpmConfig.NORMAL_MIN &&
+      wheel.currentRpm <= rpmConfig.NORMAL_MAX &&
+      wheel.heat < 85
+    );
 
-    if (heatSystem.heat >= heatSystem.maxHeat) {
+    // Advanced objectives use each connected flywheel's own thermal state.
+    // The scene-wide RPM combines all active machines and is not a valid local
+    // overheating signal for these multi-branch networks.
+    if (anyWheelCritical) {
       this.overheatSeconds += dt;
       if (this.overheatSeconds >= 0.8) {
         this.outcome = LEVEL_OUTCOME.LOST;
-        this.outcomeReason = 'The network overheated. Reduce the machine load and try again.';
+        this.outcomeReason = 'A flywheel overheated. Reduce its load and try again.';
         return;
       }
     } else {
       this.overheatSeconds = 0;
     }
 
-    if (allActive && allInBand && !heatSystem.overheated) {
+    if (allActive && allInBand) {
       this.stableSeconds += dt;
       if (this.stableSeconds >= this.holdSeconds) {
         this.outcome = LEVEL_OUTCOME.WON;
