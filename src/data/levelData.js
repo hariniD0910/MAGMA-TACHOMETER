@@ -515,6 +515,7 @@ export const LEVEL_DATA = Object.freeze({
     assembly: { shafts: [], gearConnections: [
       { id: 'gr-l7-a', driverGear: 'l7-main', drivenGear: 'l7-turbine-a', driverTeeth: 20, drivenTeeth: 20, connected: true },
       { id: 'gr-l7-b', driverGear: 'l7-main', drivenGear: 'l7-turbine-b', driverTeeth: 20, drivenTeeth: 20, connected: true },
+      { id: 'gr-l7-c', driverGear: 'l7-turbine-b', drivenGear: 'l7-gate-drive', driverTeeth: 20, drivenTeeth: 20, connected: true },
     ] },
     vents: [],
   }),

@@ -565,9 +565,9 @@ export class LevelPlaceholderScene {
     if (this.activeLevelController && this.activeLevelController.outcome !== this.lastOutcome) {
       if (this.activeLevelController.outcome === LEVEL_OUTCOME.WON) {
         const level = context.config.LEVELS[this.levelIndex];
-        const isLevel5 = level?.id === 5;
+        const isFinalLevel = level?.id === 10;
         se.emit(
-          isLevel5 ? SOUND_EVENTS.FINAL_REACTOR_VICTORY : SOUND_EVENTS.LEVEL_COMPLETE,
+          isFinalLevel ? SOUND_EVENTS.FINAL_REACTOR_VICTORY : SOUND_EVENTS.LEVEL_COMPLETE,
           nowMs
         );
         const tutorialMastery =
