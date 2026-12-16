@@ -472,7 +472,7 @@ export const LEVEL_DATA = Object.freeze({
         initialState: 'DORMANT',
       },
     ],
-  }),,
+  }),
 
   6: Object.freeze({
     startStationId: 'st6-entry',
