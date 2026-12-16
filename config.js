@@ -60,7 +60,7 @@ export const CONFIG = Object.freeze({
   ]),
 
   MECHANICS: Object.freeze({
-    LEVEL_COUNT: 5,
+    LEVEL_COUNT: 10,
     SHADOW_HAZARD_DELAY_SEC: 3.0,
     RPM: Object.freeze({
       NORMAL_MIN: 400,
@@ -102,46 +102,16 @@ export const CONFIG = Object.freeze({
   }),
 
   LEVELS: Object.freeze([
-    Object.freeze({
-      id: 1,
-      key: 'level1',
-      name: 'Infernal Kingdom',
-      subtitle: 'Station Calibration & Primary Flywheel',
-      backgroundAssetKey: 'level1Bg',
-      backgroundPath: 'assets/images/level-1.png',
-    }),
-    Object.freeze({
-      id: 2,
-      key: 'level2',
-      name: 'Basalt Vent Conduit',
-      subtitle: 'Vent Lifecycle & Thermal Pressure',
-      backgroundAssetKey: 'level2Bg',
-      backgroundPath: 'assets/images/level-2.png',
-    }),
-    Object.freeze({
-      id: 3,
-      key: 'level3',
-      name: 'Coupled Gearworks',
-      subtitle: 'Dual Flywheel RPM Governance',
-      backgroundAssetKey: 'level3Bg',
-      backgroundPath: 'assets/images/level-3.png',
-    }),
-    Object.freeze({
-      id: 4,
-      key: 'level4',
-      name: 'Obsidian Shadow Crucible',
-      subtitle: 'Three-Second Delayed Shadow Hazards',
-      backgroundAssetKey: 'level4Bg',
-      backgroundPath: 'assets/images/level-4.png',
-    }),
-    Object.freeze({
-      id: 5,
-      key: 'level5',
-      name: 'Magma Tachometer Core',
-      subtitle: 'Full Mechanical Synchronization',
-      backgroundAssetKey: 'level5Bg',
-      backgroundPath: 'assets/images/level-5.png',
-    }),
+    Object.freeze({ id: 1, key: 'level1', name: 'Infernal Kingdom', subtitle: 'Station Calibration & Primary Flywheel', backgroundAssetKey: 'level1Bg', backgroundPath: 'assets/images/level-1.png' }),
+    Object.freeze({ id: 2, key: 'level2', name: 'Basalt Vent Conduit', subtitle: 'Vent Lifecycle & Thermal Pressure', backgroundAssetKey: 'level2Bg', backgroundPath: 'assets/images/level-2.png' }),
+    Object.freeze({ id: 3, key: 'level3', name: 'Coupled Gearworks', subtitle: 'Dual Flywheel RPM Governance', backgroundAssetKey: 'level3Bg', backgroundPath: 'assets/images/level-3.png' }),
+    Object.freeze({ id: 4, key: 'level4', name: 'Obsidian Shadow Crucible', subtitle: 'Three-Second Delayed Shadow Hazards', backgroundAssetKey: 'level4Bg', backgroundPath: 'assets/images/level-4.png' }),
+    Object.freeze({ id: 5, key: 'level5', name: 'Primordial Caldera', subtitle: 'Multi-Stage Reactor Synchronization', backgroundAssetKey: 'level5Bg', backgroundPath: 'assets/images/level-5.png' }),
+    Object.freeze({ id: 6, key: 'level6', name: 'Crystal Furnace', subtitle: 'Crystal Charging & Energy Balancing', backgroundAssetKey: 'level6Bg', backgroundPath: 'assets/images/level-6.png' }),
+    Object.freeze({ id: 7, key: 'level7', name: 'Skyforge Citadel', subtitle: 'Timed Turbine Synchronization', backgroundAssetKey: 'level7Bg', backgroundPath: 'assets/images/level-7.png' }),
+    Object.freeze({ id: 8, key: 'level8', name: 'Obsidian Labyrinth', subtitle: 'Shadow Maze & Gate Routing', backgroundAssetKey: 'level8Bg', backgroundPath: 'assets/images/level-8.png' }),
+    Object.freeze({ id: 9, key: 'level9', name: 'Stormcore Reactor', subtitle: 'Electrical Surges & Thermal Control', backgroundAssetKey: 'level9Bg', backgroundPath: 'assets/images/level-9.png' }),
+    Object.freeze({ id: 10, key: 'level10', name: 'Eternal Magma Core', subtitle: 'Final Primordial Synchronization', backgroundAssetKey: 'level10Bg', backgroundPath: 'assets/images/level-10.png' }),
   ]),
 
   ASSETS: Object.freeze({
@@ -151,6 +121,11 @@ export const CONFIG = Object.freeze({
       level3Bg: 'assets/images/level-3.png',
       level4Bg: 'assets/images/level-4.png',
       level5Bg: 'assets/images/level-5.png',
+      level6Bg: 'assets/images/level-6.png',
+      level7Bg: 'assets/images/level-7.png',
+      level8Bg: 'assets/images/level-8.png',
+      level9Bg: 'assets/images/level-9.png',
+      level10Bg: 'assets/images/level-10.png',
     }),
     AUDIO: Object.freeze({
       ambienceLevel1: 'assets/audio/ambience-infernal-kingdom.ogg',
@@ -158,6 +133,11 @@ export const CONFIG = Object.freeze({
       ambienceLevel3: 'assets/audio/ambience-clockwork-empire.ogg',
       ambienceLevel4: 'assets/audio/ambience-magma-highlands.ogg',
       ambienceLevel5: 'assets/audio/ambience-primordial-caldera.ogg',
+      ambienceLevel6: 'assets/audio/ambience-crystal-furnace.ogg',
+      ambienceLevel7: 'assets/audio/ambience-skyforge-citadel.ogg',
+      ambienceLevel8: 'assets/audio/ambience-obsidian-labyrinth.ogg',
+      ambienceLevel9: 'assets/audio/ambience-stormcore-reactor.ogg',
+      ambienceLevel10: 'assets/audio/ambience-eternal-magma-core.ogg',
     }),
   }),
 });
