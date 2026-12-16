@@ -1,6 +1,6 @@
 /**
- * Five-Level Progression Manager.
- * Enforces sequential unlocks (1 -> 2 -> 3 -> 4 -> 5 -> Final Victory),
+ * Ten-Level Progression Manager.
+ * Enforces sequential unlocks (1 -> 2 -> ... -> 10 -> Final Victory),
  * tracks completed levels, best completion times, and tutorial mastery.
  */
 export class ProgressionManager {
@@ -70,7 +70,7 @@ export class ProgressionManager {
   }
 
   recordLevelCompletion(levelId, { elapsedSec = null, tutorialMastery = null } = {}) {
-    if (levelId < 1 || levelId > 5) {
+    if (levelId < 1 || levelId > 10) {
       return false;
     }
 
@@ -81,11 +81,11 @@ export class ProgressionManager {
       this.state.completedLevels.sort((a, b) => a - b);
     }
 
-    if (levelId < 5 && this.state.highestUnlockedLevel < levelId + 1) {
+    if (levelId < 10 && this.state.highestUnlockedLevel < levelId + 1) {
       this.state.highestUnlockedLevel = levelId + 1;
     }
 
-    if (levelId === 5) {
+    if (levelId === 10) {
       this.state.finalVictory = true;
     }
 
@@ -108,7 +108,7 @@ export class ProgressionManager {
       }
     }
 
-    this.state.lastPlayedLevel = levelId < 5 ? levelId + 1 : 5;
+    this.state.lastPlayedLevel = levelId < 10 ? levelId + 1 : 10;
     this.saveManager.save(this.state);
     return true;
   }

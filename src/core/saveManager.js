@@ -51,19 +51,19 @@ export class SaveManager {
       ? Array.from(
           new Set(
             raw.completedLevels.filter(
-              (id) => Number.isInteger(id) && id >= 1 && id <= 5
+              (id) => Number.isInteger(id) && id >= 1 && id <= 10
             )
           )
         ).sort((a, b) => a - b)
       : [];
 
     let highest = Number.isInteger(raw.highestUnlockedLevel)
-      ? Math.max(1, Math.min(5, raw.highestUnlockedLevel))
+      ? Math.max(1, Math.min(10, raw.highestUnlockedLevel))
       : 1;
 
     // Ensure consistency with completed levels
     for (const id of completedLevels) {
-      if (id < 5) {
+      if (id < 10) {
         highest = Math.max(highest, id + 1);
       }
     }
@@ -79,7 +79,7 @@ export class SaveManager {
         if (
           Number.isInteger(levelId) &&
           levelId >= 1 &&
-          levelId <= 5 &&
+          levelId <= 10 &&
           v &&
           typeof v === 'object' &&
           typeof v.bestTimeSec === 'number' &&
@@ -111,7 +111,7 @@ export class SaveManager {
       completedLevels,
       bestRecords,
       tutorialMastery,
-      finalVictory: Boolean(raw.finalVictory) || completedLevels.includes(5),
+      finalVictory: Boolean(raw.finalVictory) || completedLevels.includes(10),
       updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : null,
     };
   }
