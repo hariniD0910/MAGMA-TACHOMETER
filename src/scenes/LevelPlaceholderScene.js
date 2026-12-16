@@ -23,6 +23,7 @@ import { Level2Controller } from '../levels/level2.js';
 import { Level3Controller } from '../levels/level3.js';
 import { Level4Controller } from '../levels/level4.js';
 import { Level5Controller } from '../levels/level5.js';
+import { AdvancedLevelController } from '../levels/advancedLevel.js';
 import { SOUND_EVENTS } from '../audio/soundEvents.js';
 import { LEVEL_DATA } from '../data/levelData.js';
 
@@ -70,6 +71,7 @@ export class LevelPlaceholderScene {
     this.level3Controller = null;
     this.level4Controller = null;
     this.level5Controller = null;
+    this.advancedLevelControllers = new Map();
     this.activeLevelController = null;
 
     this.gridSize = 5;
@@ -125,6 +127,17 @@ export class LevelPlaceholderScene {
     }
     if (!this.level5Controller) {
       this.level5Controller = new Level5Controller(context.config.MECHANICS.RPM);
+    }
+    for (const advanced of [
+      { id: 6, title: 'Crystal Furnace', objective: 'Charge the crystal chain and stabilize all four flywheels.' },
+      { id: 7, title: 'Skyforge Citadel', objective: 'Synchronize both turbines and restore the aerial gate.' },
+      { id: 8, title: 'Obsidian Labyrinth', objective: 'Power the maze wheels and hold the shadow network stable.' },
+      { id: 9, title: 'Stormcore Reactor', objective: 'Balance both surge relays and stabilize the reactor.' },
+      { id: 10, title: 'Eternal Magma Core', objective: 'Synchronize every branch and stabilize the primordial core.', holdSeconds: 5 },
+    ]) {
+      if (!this.advancedLevelControllers.has(advanced.id)) {
+        this.advancedLevelControllers.set(advanced.id, new AdvancedLevelController(advanced));
+      }
     }
 
     const count = context.config.LEVELS.length;
@@ -208,6 +221,9 @@ export class LevelPlaceholderScene {
     } else if (level.id === 5) {
       this.level5Controller.init({ machineManager: this.machineManager });
       this.activeLevelController = this.level5Controller;
+    } else if (level.id >= 6 && level.id <= 10) {
+      this.activeLevelController = this.advancedLevelControllers.get(level.id);
+      this.activeLevelController?.init();
     } else {
       this.activeLevelController = null;
     }
