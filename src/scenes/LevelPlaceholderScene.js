@@ -455,6 +455,7 @@ export class LevelPlaceholderScene {
       this.activeLevelController.update(dt, {
         ...this._getGameStateSnapshot(),
         hazardManager: this.hazardManager,
+        rpmConfig: config.MECHANICS.RPM,
         input,
       });
     }
