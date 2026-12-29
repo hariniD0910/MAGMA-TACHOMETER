@@ -150,24 +150,105 @@
         </div>
       </section>
 
-      <!-- Cockpit / Gauge Interface (No Gameplay Yet) -->
-      <section id="screen-cockpit" class="screen" aria-label="Cockpit Interface">
-        <div class="cockpit-panel">
-          <div class="gauge-frame">
-            <div class="gauge-ring">
-              <div class="gauge-ticks" aria-hidden="true"></div>
-              <div id="tach-needle" class="gauge-needle" style="--needle-angle: -120deg;"></div>
-              <div class="gauge-hub"></div>
-              <div class="gauge-readout">
-                <span id="rpm-value" class="readout-value">0000</span>
-                <span class="readout-unit">RPM</span>
+      <!-- Cockpit / Gameplay Interface -->
+      <section id="screen-cockpit" class="screen cockpit-screen" aria-label="Gameplay Interface">
+        <div class="gameplay-hud">
+          <!-- Top Gameplay Info Strip -->
+          <div class="gp-top-bar">
+            <div class="gp-stat-group">
+              <div class="gp-stat">
+                <span class="gp-label">SECTOR</span>
+                <span id="gp-level-info" class="gp-val">01 • The Awakening Forge</span>
               </div>
+              <div class="gp-stat">
+                <span class="gp-label">OBJECTIVE</span>
+                <span id="gp-objective" class="gp-val">Hold 3,500–5,500 RPM</span>
+              </div>
+            </div>
+
+            <div class="gp-stat-group">
+              <div class="gp-stat">
+                <span class="gp-label">TIME</span>
+                <span id="gp-timer" class="gp-val gp-mono">01:30</span>
+              </div>
+              <div class="gp-stat">
+                <span class="gp-label">SCORE</span>
+                <span id="gp-score" class="gp-val gp-mono">00000</span>
+              </div>
+              <button id="btn-pause" class="btn btn-secondary btn-sm" type="button">Pause</button>
+              <button id="btn-back-title" class="btn btn-secondary btn-sm" type="button">Menu</button>
             </div>
           </div>
 
-          <div class="cockpit-controls">
-            <p class="placeholder-note">Gameplay systems offline. Interface preview mode.</p>
-            <button id="btn-back-title" class="btn btn-secondary" type="button">Return to Title</button>
+          <!-- Main Cockpit Console -->
+          <div class="gp-console">
+            <!-- Left: Gears & Engine Indicators -->
+            <div class="gp-panel gp-left">
+              <h3 class="gp-panel-title">Transmission Gears</h3>
+              <div class="gear-selector" role="group" aria-label="Gear Selector">
+                <button class="gear-btn is-active" data-gear="1" type="button">G1</button>
+                <button class="gear-btn" data-gear="2" type="button">G2</button>
+                <button class="gear-btn" data-gear="3" type="button">G3</button>
+                <button class="gear-btn" data-gear="4" type="button">G4</button>
+              </div>
+
+              <h3 class="gp-panel-title">Engine Indicators</h3>
+              <div class="indicators-grid">
+                <div class="indicator-item">
+                  <span id="ind-core" class="ind-light is-ok"></span>
+                  <span>CORE TEMP</span>
+                </div>
+                <div class="indicator-item">
+                  <span id="ind-pressure" class="ind-light is-ok"></span>
+                  <span>PRESSURE</span>
+                </div>
+                <div class="indicator-item">
+                  <span id="ind-valve" class="ind-light is-warn"></span>
+                  <span>VENT VALVE</span>
+                </div>
+                <div class="indicator-item">
+                  <span id="ind-overload" class="ind-light"></span>
+                  <span>OVERLOAD</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center: Magma Tachometer -->
+            <div class="gp-center">
+              <div class="gauge-frame">
+                <div class="gauge-ring">
+                  <div class="gauge-ticks" aria-hidden="true"></div>
+                  <div id="tach-needle" class="gauge-needle" style="--needle-angle: -120deg;"></div>
+                  <div class="gauge-hub"></div>
+                  <div class="gauge-readout">
+                    <span id="rpm-value" class="readout-value">0000</span>
+                    <span class="readout-unit">RPM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Control Levers -->
+            <div class="gp-panel gp-right">
+              <h3 class="gp-panel-title">Control Levers</h3>
+              <div class="levers-rack">
+                <label class="lever-control">
+                  <span class="lever-label">THROTTLE</span>
+                  <input id="lever-throttle" class="lever-slider" type="range" min="0" max="100" value="35" />
+                  <span id="val-throttle" class="lever-val">35%</span>
+                </label>
+                <label class="lever-control">
+                  <span class="lever-label">COOLANT</span>
+                  <input id="lever-coolant" class="lever-slider" type="range" min="0" max="100" value="20" />
+                  <span id="val-coolant" class="lever-val">20%</span>
+                </label>
+                <label class="lever-control">
+                  <span class="lever-label">VENT</span>
+                  <input id="lever-vent" class="lever-slider" type="range" min="0" max="100" value="10" />
+                  <span id="val-vent" class="lever-val">10%</span>
+                </label>
+              </div>
+            </div>
           </div>
         </div>
       </section>

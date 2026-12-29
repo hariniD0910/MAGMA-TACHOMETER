@@ -106,8 +106,47 @@ export function initInterface(engine) {
   }
 
   btnLaunchLevel.addEventListener("click", () => {
+    const active = levels.find((l) => l.id === selectedLevelId) || levels[0];
+    const gpLevelInfo = document.getElementById("gp-level-info");
+    if (gpLevelInfo) {
+      gpLevelInfo.textContent = `0${active.id} • ${active.name}`;
+    }
     showScreen("cockpit");
   });
+
+  // Gameplay Interface Controls (Gears, Levers, Pause)
+  const gearBtns = document.querySelectorAll(".gear-btn");
+  gearBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      gearBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+    });
+  });
+
+  const levers = [
+    { input: "lever-throttle", output: "val-throttle" },
+    { input: "lever-coolant", output: "val-coolant" },
+    { input: "lever-vent", output: "val-vent" },
+  ];
+  levers.forEach(({ input, output }) => {
+    const el = document.getElementById(input);
+    const out = document.getElementById(output);
+    if (el && out) {
+      el.addEventListener("input", () => {
+        out.textContent = `${el.value}%`;
+      });
+    }
+  });
+
+  const btnPause = document.getElementById("btn-pause");
+  let isPaused = false;
+  if (btnPause) {
+    btnPause.addEventListener("click", () => {
+      isPaused = !isPaused;
+      btnPause.textContent = isPaused ? "Resume" : "Pause";
+      stateBadge.textContent = isPaused ? "PAUSED" : "COCKPIT";
+    });
+  }
 
   renderLevelMap();
 }
