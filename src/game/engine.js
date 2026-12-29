@@ -5,6 +5,7 @@
 export function createGameEngine() {
   const GEAR_RATIOS = { 1: 0.55, 2: 0.85, 3: 1.15, 4: 1.45 };
   const MAX_RPM = 8000;
+  const SHADOW_DELAY_MS = 3000;
 
   const state = {
     running: false,
@@ -15,6 +16,9 @@ export function createGameEngine() {
     coolant: 20,
     vent: 10,
     rpm: 0,
+    shadowRpm: 0,
+    shadowGear: 1,
+    shadowSynced: false,
     temp: 45,
     pressure: 30,
     score: 0,
@@ -25,6 +29,9 @@ export function createGameEngine() {
     targetMax: 5500,
     completed: false,
   };
+
+  let history = [];
+  let simTimeMs = 0;
 
   let rafId = null;
   let lastTs = 0;
@@ -44,6 +51,11 @@ export function createGameEngine() {
     state.timeLeft = 90;
     state.holdProgress = 0;
     state.completed = false;
+    state.shadowRpm = 1200;
+    state.shadowGear = 1;
+    state.shadowSynced = false;
+    history = [];
+    simTimeMs = 0;
 
     const bands = {
       1: [3500, 5500, 12],
@@ -62,11 +74,24 @@ export function createGameEngine() {
     if (!state.running || state.paused || state.completed) return;
 
     state.timeLeft = Math.max(0, state.timeLeft - dt);
+    simTimeMs += dt * 1000;
 
     const ratio = GEAR_RATIOS[state.gear] || 1;
     const targetRpm = (state.throttle / 100) * MAX_RPM * ratio * 0.88;
     state.rpm += (targetRpm - state.rpm) * Math.min(1, dt * 3.5);
     state.rpm = Math.max(0, Math.min(MAX_RPM, state.rpm));
+
+    // Record snapshot for exact 3000 ms delayed shadow
+    history.push({ t: simTimeMs, rpm: state.rpm, gear: state.gear });
+    const targetTime = simTimeMs - SHADOW_DELAY_MS;
+    while (history.length > 1 && history[1].t <= targetTime) {
+      history.shift();
+    }
+    const shadowSnap = history[0];
+    if (shadowSnap && simTimeMs >= SHADOW_DELAY_MS) {
+      state.shadowRpm = shadowSnap.rpm;
+      state.shadowGear = shadowSnap.gear;
+    }
 
     const heatGen = (state.rpm / MAX_RPM) * 42 * dt;
     const cooling = (state.coolant / 100) * 32 * dt;
@@ -77,9 +102,11 @@ export function createGameEngine() {
     state.pressure = Math.max(10, Math.min(120, state.pressure + pressureGen - venting));
 
     const inRpmBand = state.rpm >= state.targetMin && state.rpm <= state.targetMax;
+    const shadowInBand = state.shadowRpm >= state.targetMin && state.shadowRpm <= state.targetMax;
     const safeThermal = state.temp < 95 && state.pressure < 95;
+    state.shadowSynced = inRpmBand && shadowInBand;
 
-    if (inRpmBand && safeThermal) {
+    if (state.shadowSynced && safeThermal) {
       state.holdProgress += dt;
       state.score += Math.round(120 * dt);
       if (state.holdProgress >= state.holdRequired) {

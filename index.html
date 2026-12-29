@@ -218,11 +218,12 @@
               <div class="gauge-frame">
                 <div class="gauge-ring">
                   <div class="gauge-ticks" aria-hidden="true"></div>
+                  <div id="shadow-needle" class="gauge-needle gauge-needle-shadow" style="--needle-angle: -120deg;"></div>
                   <div id="tach-needle" class="gauge-needle" style="--needle-angle: -120deg;"></div>
                   <div class="gauge-hub"></div>
                   <div class="gauge-readout">
                     <span id="rpm-value" class="readout-value">0000</span>
-                    <span class="readout-unit">RPM</span>
+                    <span class="readout-unit">RPM • <span id="shadow-status">SHADOW 3.0s</span></span>
                   </div>
                 </div>
               </div>

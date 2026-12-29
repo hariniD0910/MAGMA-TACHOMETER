@@ -945,3 +945,13 @@
 .readout-value.zone-safe { color: #3ddc84; }
 .readout-value.zone-warning { color: #ff9f1c; }
 .readout-value.zone-critical { color: #ff3b30; }
+
+/* 3-Second Delayed Shadow Needle */
+.gauge-needle-shadow {
+  width: 3px;
+  height: 92px;
+  background: linear-gradient(to top, rgba(168, 85, 247, 0.35), #c084fc);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.7);
+  opacity: 0.85;
+  z-index: 1;
+}

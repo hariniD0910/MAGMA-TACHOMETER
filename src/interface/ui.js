@@ -206,6 +206,8 @@ export function initInterface(engine) {
   }
 
   const tachNeedle = document.getElementById("tach-needle");
+  const shadowNeedle = document.getElementById("shadow-needle");
+  const shadowStatusEl = document.getElementById("shadow-status");
   const rpmValueEl = document.getElementById("rpm-value");
   const gaugeRingEl = document.querySelector(".gauge-ring");
   const gpTimerEl = document.getElementById("gp-timer");
@@ -222,6 +224,13 @@ export function initInterface(engine) {
     const zone = rpm >= 6500 ? "zone-critical" : rpm >= 4600 ? "zone-warning" : "zone-safe";
 
     if (tachNeedle) tachNeedle.style.setProperty("--needle-angle", `${angle}deg`);
+    if (shadowNeedle) {
+      const shadowAngle = -120 + (Math.round(st.shadowRpm) / 8000) * 240;
+      shadowNeedle.style.setProperty("--needle-angle", `${shadowAngle}deg`);
+    }
+    if (shadowStatusEl) {
+      shadowStatusEl.textContent = st.shadowSynced ? "SHADOW SYNCED" : `SHADOW ${Math.round(st.shadowRpm)}`;
+    }
     if (rpmValueEl) {
       rpmValueEl.textContent = String(rpm).padStart(4, "0");
       rpmValueEl.className = `readout-value ${zone}`;
