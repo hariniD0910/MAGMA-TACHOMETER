@@ -114,14 +114,24 @@ export function initInterface(engine) {
     showScreen("cockpit");
   });
 
-  // Gameplay Interface Controls (Gears, Levers, Pause)
+  // Gameplay Interface Controls (Mouse + Keyboard for Gears & Levers)
   const gearBtns = document.querySelectorAll(".gear-btn");
-  gearBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      gearBtns.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      engine.setGear(Number(btn.dataset.gear));
+  function selectGear(gearNum) {
+    const clamped = Math.max(1, Math.min(4, gearNum));
+    gearBtns.forEach((b) => {
+      const active = Number(b.dataset.gear) === clamped;
+      b.classList.toggle("is-active", active);
+      if (active) {
+        b.classList.remove("is-clunk");
+        void b.offsetWidth;
+        b.classList.add("is-clunk");
+      }
     });
+    engine.setGear(clamped);
+  }
+
+  gearBtns.forEach((btn) => {
+    btn.addEventListener("click", () => selectGear(Number(btn.dataset.gear)));
   });
 
   const levers = [
@@ -129,14 +139,58 @@ export function initInterface(engine) {
     { input: "lever-coolant", output: "val-coolant", key: "coolant" },
     { input: "lever-vent", output: "val-vent", key: "vent" },
   ];
-  levers.forEach(({ input, output, key }) => {
+
+  function updateLever(key, value) {
+    const cfg = levers.find((l) => l.key === key);
+    if (!cfg) return;
+    const el = document.getElementById(cfg.input);
+    const out = document.getElementById(cfg.output);
+    const clamped = Math.max(0, Math.min(100, Math.round(value)));
+    if (el) {
+      el.value = clamped;
+      const row = el.closest(".lever-control");
+      if (row) {
+        row.classList.add("is-engaged");
+        clearTimeout(row._engageTimer);
+        row._engageTimer = setTimeout(() => row.classList.remove("is-engaged"), 220);
+      }
+    }
+    if (out) out.textContent = `${clamped}%`;
+    engine.setLever(key, clamped);
+  }
+
+  levers.forEach(({ input, key }) => {
     const el = document.getElementById(input);
-    const out = document.getElementById(output);
-    if (el && out) {
-      el.addEventListener("input", () => {
-        out.textContent = `${el.value}%`;
-        engine.setLever(key, el.value);
-      });
+    if (!el) return;
+    el.addEventListener("input", () => updateLever(key, el.value));
+    el.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 4 : -4;
+      updateLever(key, Number(el.value) + delta);
+    }, { passive: false });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (currentScreen !== "cockpit") return;
+    const k = e.key.toLowerCase();
+    if (["1", "2", "3", "4"].includes(k)) {
+      selectGear(Number(k));
+    } else if (k === "q") {
+      selectGear(engine.state.gear - 1);
+    } else if (k === "e") {
+      selectGear(engine.state.gear + 1);
+    } else if (k === "w" || e.key === "ArrowUp") {
+      updateLever("throttle", engine.state.throttle + 5);
+    } else if (k === "s" || e.key === "ArrowDown") {
+      updateLever("throttle", engine.state.throttle - 5);
+    } else if (k === "d") {
+      updateLever("coolant", engine.state.coolant + 5);
+    } else if (k === "a") {
+      updateLever("coolant", engine.state.coolant - 5);
+    } else if (k === "c") {
+      updateLever("vent", engine.state.vent + 5);
+    } else if (k === "z") {
+      updateLever("vent", engine.state.vent - 5);
     }
   });
 
