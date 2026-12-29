@@ -5,7 +5,7 @@ import { createAudioSystem } from "./audio.js";
  * Connects every main menu button to its dedicated screen with smooth transitions
  * and working navigation back to the main menu.
  */
-export function initInterface(engine) {
+export function initInterface(engine, worldRenderer) {
   const audio = createAudioSystem();
   const stateBadge = document.getElementById("game-state-badge");
 
@@ -33,6 +33,7 @@ export function initInterface(engine) {
     stateBadge.textContent = screens[targetKey].badge;
 
     if (targetKey === "cockpit") {
+      worldRenderer?.setEnvironment(selectedLevelId);
       engine.onEnterCockpit(selectedLevelId);
     } else if (prev === "cockpit") {
       engine.onExitCockpit();

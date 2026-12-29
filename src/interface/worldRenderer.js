@@ -333,6 +333,11 @@ export function createWorldRenderer(canvas) {
   animId = requestAnimationFrame(frame);
 
   return {
+    setEnvironment(levelId) {
+      if (ENVIRONMENTS[levelId]) {
+        activeEnv = ENVIRONMENTS[levelId];
+      }
+    },
     destroy() {
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", resize);
