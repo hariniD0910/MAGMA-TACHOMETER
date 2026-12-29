@@ -4,9 +4,7 @@ import { createWorldRenderer } from "./interface/worldRenderer.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const canvas = document.getElementById("world-canvas");
-  if (canvas) {
-    createWorldRenderer(canvas);
-  }
+  const worldRenderer = canvas ? createWorldRenderer(canvas) : null;
   const engine = createGameEngine();
-  initInterface(engine);
+  initInterface(engine, worldRenderer);
 });

@@ -12,6 +12,71 @@ export function createWorldRenderer(canvas) {
 
   const sparks = [];
   const smoke = [];
+
+  const ENVIRONMENTS = {
+    1: {
+      name: "The Awakening Forge",
+      sky: ["#080607", "#160e0e", "#2c130c", "#4d1a09"],
+      glow: ["rgba(255, 110, 35, 0.34)", "rgba(200, 55, 15, 0.14)"],
+      lava: ["#ff8524", "#ff450a", "#6e1204"],
+      rock: "#0c0809",
+      ventColor: "255, 115, 35",
+      sparkRate: 0.4,
+      maxSparks: 45,
+      smokeRate: 0.15,
+      gearSpeedMult: 1,
+    },
+    2: {
+      name: "The Molten Chamber",
+      sky: ["#0c0404", "#220a08", "#42110a", "#6b1908"],
+      glow: ["rgba(255, 70, 15, 0.45)", "rgba(230, 35, 10, 0.2)"],
+      lava: ["#ff9a2e", "#ff2a00", "#800a02"],
+      rock: "#120708",
+      ventColor: "255, 75, 20",
+      sparkRate: 0.6,
+      maxSparks: 70,
+      smokeRate: 0.22,
+      gearSpeedMult: 1.35,
+    },
+    3: {
+      name: "The Pressure Vault",
+      sky: ["#06070a", "#11131a", "#261616", "#451810"],
+      glow: ["rgba(255, 130, 50, 0.32)", "rgba(180, 50, 30, 0.16)"],
+      lava: ["#ff9e3d", "#e64815", "#5c140a"],
+      rock: "#090a0d",
+      ventColor: "255, 155, 65",
+      sparkRate: 0.35,
+      maxSparks: 40,
+      smokeRate: 0.32,
+      gearSpeedMult: 1.6,
+    },
+    4: {
+      name: "The Eruption Engine",
+      sky: ["#0a0302", "#260804", "#541307", "#8a2108"],
+      glow: ["rgba(255, 145, 30, 0.52)", "rgba(255, 50, 10, 0.24)"],
+      lava: ["#ffc44d", "#ff3b00", "#910d02"],
+      rock: "#100605",
+      ventColor: "255, 180, 45",
+      sparkRate: 0.85,
+      maxSparks: 95,
+      smokeRate: 0.28,
+      gearSpeedMult: 2.1,
+    },
+    5: {
+      name: "The Final Core Drive",
+      sky: ["#050204", "#1c050c", "#4a0b10", "#9e2608"],
+      glow: ["rgba(255, 210, 110, 0.58)", "rgba(255, 65, 20, 0.28)"],
+      lava: ["#fff0a8", "#ff5e00", "#9e0b04"],
+      rock: "#090406",
+      ventColor: "255, 225, 120",
+      sparkRate: 0.95,
+      maxSparks: 120,
+      smokeRate: 0.2,
+      gearSpeedMult: 2.6,
+    },
+  };
+
+  let activeEnv = ENVIRONMENTS[1];
   const gears = [
     { xRatio: 0.16, yRatio: 0.34, radius: 135, teeth: 16, speed: 0.08, dir: 1, alpha: 0.28 },
     { xRatio: 0.28, yRatio: 0.48, radius: 88, teeth: 12, speed: 0.12, dir: -1, alpha: 0.34 },
