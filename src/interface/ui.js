@@ -57,14 +57,40 @@ export function initInterface(engine) {
     }
   });
 
-  // Interactive Volcanic Level Selection Map (Level 1 unlocked by default)
+  // Interactive Volcanic Level Selection Map (Level 1 unlocked by default, saved in localStorage)
+  const STORAGE_KEY = "magma_tachometer_progress";
   const levels = [
-    { id: 1, tag: "SECTOR 01", name: "Basalt Foundry", desc: "Baseline thermal pressure. Ideal for calibration.", status: "unlocked", x: "9%", y: "70%" },
-    { id: 2, tag: "SECTOR 02", name: "Magma Conduit", desc: "Rising core surges and unstable vents.", status: "locked", x: "30%", y: "52%" },
-    { id: 3, tag: "SECTOR 03", name: "Ash Spire", desc: "High-altitude ash storms and rapid cooling.", status: "locked", x: "51%", y: "43%" },
-    { id: 4, tag: "SECTOR 04", name: "Obsidian Crucible", desc: "Extreme RPM load. Zero margin for error.", status: "locked", x: "72%", y: "60%" },
-    { id: 5, tag: "SECTOR 05", name: "Caldera Core", desc: "Heart of the volcano. Maximum thermal output.", status: "locked", x: "91%", y: "32%" },
+    { id: 1, tag: "SECTOR 01", name: "The Awakening Forge", desc: "Warm ember foundry with slow-turning gears and steady thermal pressure.", status: "unlocked", x: "9%", y: "70%" },
+    { id: 2, tag: "SECTOR 02", name: "The Molten Chamber", desc: "Rising core surges and unstable vents.", status: "locked", x: "30%", y: "52%" },
+    { id: 3, tag: "SECTOR 03", name: "The Pressure Vault", desc: "High-pressure steam and rapid cooling.", status: "locked", x: "51%", y: "43%" },
+    { id: 4, tag: "SECTOR 04", name: "The Eruption Engine", desc: "Extreme RPM load. Zero margin for error.", status: "locked", x: "72%", y: "60%" },
+    { id: 5, tag: "SECTOR 05", name: "The Final Core Drive", desc: "Heart of the volcano. Maximum thermal output.", status: "locked", x: "91%", y: "32%" },
   ];
+
+  function loadProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      levels.forEach((lvl) => {
+        if (saved[lvl.id]) lvl.status = saved[lvl.id];
+      });
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+
+  function saveProgress() {
+    try {
+      const data = {};
+      levels.forEach((lvl) => {
+        data[lvl.id] = lvl.status;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+
+  loadProgress();
 
   let selectedLevelId = 1;
   const mapNodesEl = document.getElementById("map-nodes");
@@ -280,14 +306,19 @@ export function initInterface(engine) {
     if (resultOverlay) {
       if (st.completed) {
         resultOverlay.hidden = false;
-        resultTitle.textContent = "SECTOR COMPLETE";
+        const isFinal = st.levelId >= 5;
+        resultTitle.textContent = isFinal ? "VICTORY" : "LEVEL COMPLETED";
         resultTitle.className = "result-title";
         resultSubtitle.innerHTML = `
           <div class="result-rating">RANK ${st.rating}</div>
+          <div>${isFinal ? "All 5 volcanic sectors mastered! The Final Core Drive is stabilized." : ""}</div>
           <div>Total Score: <strong>${st.score}</strong> (Stability +${st.stabilityScore} • Time +${st.timeBonus})</div>
           <div>Reward Unlocked: <strong>${st.reward}</strong></div>
         `;
-        if (btnNextLevel) btnNextLevel.hidden = st.levelId >= 5;
+        if (btnNextLevel) {
+          btnNextLevel.hidden = isFinal;
+          btnNextLevel.textContent = "Next Level";
+        }
       } else if (st.failed) {
         resultOverlay.hidden = false;
         resultTitle.textContent = "SECTOR FAILED";
@@ -324,6 +355,7 @@ export function initInterface(engine) {
     if (lvl) lvl.status = "completed";
     const next = levels.find((l) => l.id === st.levelId + 1);
     if (next && next.status === "locked") next.status = "unlocked";
+    saveProgress();
     renderLevelMap();
   });
 
