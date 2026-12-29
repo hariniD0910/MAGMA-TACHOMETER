@@ -282,7 +282,11 @@ export function initInterface(engine) {
         resultOverlay.hidden = false;
         resultTitle.textContent = "SECTOR COMPLETE";
         resultTitle.className = "result-title";
-        resultSubtitle.textContent = `Objective achieved! Score: ${st.score}`;
+        resultSubtitle.innerHTML = `
+          <div class="result-rating">RANK ${st.rating}</div>
+          <div>Total Score: <strong>${st.score}</strong> (Stability +${st.stabilityScore} • Time +${st.timeBonus})</div>
+          <div>Reward Unlocked: <strong>${st.reward}</strong></div>
+        `;
         if (btnNextLevel) btnNextLevel.hidden = st.levelId >= 5;
       } else if (st.failed) {
         resultOverlay.hidden = false;

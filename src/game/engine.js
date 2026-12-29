@@ -31,6 +31,10 @@ export function createGameEngine() {
     failed: false,
     failReason: "",
     objectiveLabel: "",
+    rating: "C",
+    reward: "",
+    stabilityScore: 0,
+    timeBonus: 0,
     hazardType: null,
     hazardPhase: "none", // "none" | "warning" | "active"
     hazardTimer: 0,
@@ -39,6 +43,8 @@ export function createGameEngine() {
 
   let history = [];
   let simTimeMs = 0;
+  let stabilitySum = 0;
+  let stabilitySamples = 0;
 
   let rafId = null;
   let lastTs = 0;
@@ -69,6 +75,12 @@ export function createGameEngine() {
     state.nextHazardIn = Math.max(6, 14 - levelId * 1.5);
     history = [];
     simTimeMs = 0;
+    stabilitySum = 0;
+    stabilitySamples = 0;
+    state.rating = "C";
+    state.reward = "";
+    state.stabilityScore = 0;
+    state.timeBonus = 0;
 
     const bands = {
       1: [3500, 5500, 12, 90, "Stabilize Forge"],
@@ -165,10 +177,34 @@ export function createGameEngine() {
     const safeThermal = state.temp < 95 && state.pressure < 95;
     state.shadowSynced = inRpmBand && shadowInBand;
 
+    // Track machine stability
+    const thermalHealth = Math.max(0, 1 - Math.max(state.temp, state.pressure) / 120);
+    stabilitySum += thermalHealth;
+    stabilitySamples += 1;
+
     if (state.shadowSynced && safeThermal) {
       state.holdProgress += dt;
       state.score += Math.round(120 * dt);
       if (state.holdProgress >= state.holdRequired) {
+        const avgStability = stabilitySamples > 0 ? stabilitySum / stabilitySamples : 0.5;
+        state.stabilityScore = Math.round(avgStability * 500);
+        state.timeBonus = Math.round(state.timeLeft * 25);
+        state.score += state.stabilityScore + state.timeBonus;
+
+        if (state.score >= 3000) {
+          state.rating = "S";
+          state.reward = "Obsidian Core Emblem";
+        } else if (state.score >= 2200) {
+          state.rating = "A";
+          state.reward = "Magma Forge Crest";
+        } else if (state.score >= 1500) {
+          state.rating = "B";
+          state.reward = "Ember Pressure Seal";
+        } else {
+          state.rating = "C";
+          state.reward = "Spark Calibration Token";
+        }
+
         state.completed = true;
         if (onCompleteCallback) onCompleteCallback(state);
       }
