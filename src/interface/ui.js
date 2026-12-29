@@ -221,15 +221,51 @@ export function initInterface(engine) {
   });
 
   const btnPause = document.getElementById("btn-pause");
+  const pauseOverlay = document.getElementById("pause-overlay");
+  const btnPauseResume = document.getElementById("btn-pause-resume");
+  const btnPauseRestart = document.getElementById("btn-pause-restart");
+  const btnPauseSettings = document.getElementById("btn-pause-settings");
+  const btnPauseMenu = document.getElementById("btn-pause-menu");
+
   let isPaused = false;
+  function setPausedState(paused) {
+    isPaused = paused;
+    engine.setPaused(paused);
+    if (btnPause) btnPause.textContent = paused ? "Resume" : "Pause";
+    if (pauseOverlay) pauseOverlay.hidden = !paused;
+    stateBadge.textContent = paused ? "PAUSED" : "COCKPIT";
+  }
+
   if (btnPause) {
-    btnPause.addEventListener("click", () => {
-      isPaused = !isPaused;
-      engine.setPaused(isPaused);
-      btnPause.textContent = isPaused ? "Resume" : "Pause";
-      stateBadge.textContent = isPaused ? "PAUSED" : "COCKPIT";
+    btnPause.addEventListener("click", () => setPausedState(!isPaused));
+  }
+  if (btnPauseResume) {
+    btnPauseResume.addEventListener("click", () => setPausedState(false));
+  }
+  if (btnPauseRestart) {
+    btnPauseRestart.addEventListener("click", () => {
+      setPausedState(false);
+      engine.onEnterCockpit(selectedLevelId);
     });
   }
+  if (btnPauseSettings) {
+    btnPauseSettings.addEventListener("click", () => {
+      setPausedState(true);
+      showScreen("settings");
+    });
+  }
+  if (btnPauseMenu) {
+    btnPauseMenu.addEventListener("click", () => {
+      setPausedState(false);
+      showScreen("title");
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (currentScreen === "cockpit" && e.key.toLowerCase() === "p") {
+      setPausedState(!isPaused);
+    }
+  });
 
   const tachNeedle = document.getElementById("tach-needle");
   const shadowNeedle = document.getElementById("shadow-needle");
