@@ -45,25 +45,24 @@
       <section id="screen-levels" class="screen sub-screen" aria-label="Levels Select">
         <div class="panel-card">
           <div class="panel-header">
-            <h2 class="panel-title">Levels Select</h2>
+            <h2 class="panel-title">Volcanic Sector Map</h2>
             <button class="btn btn-secondary btn-back-menu" type="button">Back to Main Menu</button>
           </div>
-          <div class="levels-grid">
-            <div class="level-card">
-              <span class="level-tag">SECTOR 01</span>
-              <h3>Basalt Foundry</h3>
-              <p>Baseline thermal pressure. Ideal for calibration.</p>
+
+          <div class="volcanic-map" role="region" aria-label="Interactive Volcanic Level Map">
+            <svg class="map-conduit" viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 70 155 Q 170 60 245 120 T 410 95 T 575 135 T 730 70" />
+            </svg>
+            <div id="map-nodes" class="map-nodes"></div>
+          </div>
+
+          <div class="level-details-bar">
+            <div class="level-details-info">
+              <span id="selected-level-tag" class="level-tag">SECTOR 01</span>
+              <h3 id="selected-level-name">Basalt Foundry</h3>
+              <p id="selected-level-desc">Baseline thermal pressure. Ideal for calibration.</p>
             </div>
-            <div class="level-card">
-              <span class="level-tag">SECTOR 02</span>
-              <h3>Magma Conduit</h3>
-              <p>Rising core surges and unstable vents.</p>
-            </div>
-            <div class="level-card">
-              <span class="level-tag">SECTOR 03</span>
-              <h3>Obsidian Crucible</h3>
-              <p>Extreme RPM load. Zero margin for error.</p>
-            </div>
+            <button id="btn-launch-level" class="btn btn-primary" type="button">Launch Sector</button>
           </div>
         </div>
       </section>
