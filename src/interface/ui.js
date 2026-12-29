@@ -217,6 +217,8 @@ export function initInterface(engine) {
   const indPressure = document.getElementById("ind-pressure");
   const indValve = document.getElementById("ind-valve");
   const indOverload = document.getElementById("ind-overload");
+  const hazardBanner = document.getElementById("hazard-banner");
+  const hazardText = document.getElementById("hazard-text");
 
   engine.onTick((st) => {
     const rpm = Math.round(st.rpm);
@@ -256,6 +258,20 @@ export function initInterface(engine) {
     if (indPressure) indPressure.className = `ind-light ${st.pressure > 95 ? "is-danger" : st.pressure > 75 ? "is-warn" : "is-ok"}`;
     if (indValve) indValve.className = `ind-light ${st.vent > 25 ? "is-ok" : "is-warn"}`;
     if (indOverload) indOverload.className = `ind-light ${st.temp > 95 || st.pressure > 95 ? "is-danger" : ""}`;
+
+    if (hazardBanner && hazardText) {
+      if (st.hazardPhase === "none") {
+        hazardBanner.hidden = true;
+      } else if (st.hazardPhase === "warning") {
+        hazardBanner.hidden = false;
+        hazardBanner.className = "hazard-banner is-warning";
+        hazardText.textContent = `⚠ WARNING: ${st.hazardType} IN ${st.hazardTimer.toFixed(1)}s`;
+      } else {
+        hazardBanner.hidden = false;
+        hazardBanner.className = "hazard-banner is-active";
+        hazardText.textContent = `🔥 HAZARD ACTIVE: ${st.hazardType} (${st.hazardTimer.toFixed(1)}s)`;
+      }
+    }
   });
 
   engine.onComplete((st) => {

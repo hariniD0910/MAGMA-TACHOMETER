@@ -28,6 +28,10 @@ export function createGameEngine() {
     targetMin: 3500,
     targetMax: 5500,
     completed: false,
+    hazardType: null,
+    hazardPhase: "none", // "none" | "warning" | "active"
+    hazardTimer: 0,
+    nextHazardIn: 10,
   };
 
   let history = [];
@@ -54,6 +58,10 @@ export function createGameEngine() {
     state.shadowRpm = 1200;
     state.shadowGear = 1;
     state.shadowSynced = false;
+    state.hazardType = null;
+    state.hazardPhase = "none";
+    state.hazardTimer = 0;
+    state.nextHazardIn = Math.max(6, 14 - levelId * 1.5);
     history = [];
     simTimeMs = 0;
 
@@ -76,8 +84,38 @@ export function createGameEngine() {
     state.timeLeft = Math.max(0, state.timeLeft - dt);
     simTimeMs += dt * 1000;
 
+    // Progressive Hazard Scheduler (fair 2.5s warning before activation)
+    const HAZARDS = ["PRESSURE SURGE", "OVERHEAT SPIKE", "UNSTABLE MACHINERY", "MAGMA ERUPTION", "CORE FRACTURE"];
+    if (state.hazardPhase === "none") {
+      state.nextHazardIn -= dt;
+      if (state.nextHazardIn <= 0) {
+        const poolSize = Math.min(HAZARDS.length, state.levelId + 1);
+        state.hazardType = HAZARDS[Math.floor(Math.random() * poolSize)];
+        state.hazardPhase = "warning";
+        state.hazardTimer = 2.5;
+      }
+    } else if (state.hazardPhase === "warning") {
+      state.hazardTimer -= dt;
+      if (state.hazardTimer <= 0) {
+        state.hazardPhase = "active";
+        state.hazardTimer = 4.0 + state.levelId * 0.5;
+      }
+    } else if (state.hazardPhase === "active") {
+      state.hazardTimer -= dt;
+      if (state.hazardTimer <= 0) {
+        state.hazardPhase = "none";
+        state.hazardType = null;
+        state.nextHazardIn = Math.max(5.5, 13 - state.levelId * 1.4);
+      }
+    }
+
     const ratio = GEAR_RATIOS[state.gear] || 1;
-    const targetRpm = (state.throttle / 100) * MAX_RPM * ratio * 0.88;
+    let targetRpm = (state.throttle / 100) * MAX_RPM * ratio * 0.88;
+    if (state.hazardPhase === "active" && state.hazardType === "UNSTABLE MACHINERY") {
+      targetRpm += Math.sin(simTimeMs * 0.008) * 650;
+    } else if (state.hazardPhase === "active" && state.hazardType === "CORE FRACTURE") {
+      targetRpm += 500;
+    }
     state.rpm += (targetRpm - state.rpm) * Math.min(1, dt * 3.5);
     state.rpm = Math.max(0, Math.min(MAX_RPM, state.rpm));
 
@@ -93,11 +131,14 @@ export function createGameEngine() {
       state.shadowGear = shadowSnap.gear;
     }
 
-    const heatGen = (state.rpm / MAX_RPM) * 42 * dt;
+    const hazardHeat = state.hazardPhase === "active" && (state.hazardType === "OVERHEAT SPIKE" || state.hazardType === "MAGMA ERUPTION") ? 14 * dt : 0;
+    const hazardPressure = state.hazardPhase === "active" && (state.hazardType === "PRESSURE SURGE" || state.hazardType === "MAGMA ERUPTION" || state.hazardType === "CORE FRACTURE") ? 15 * dt : 0;
+
+    const heatGen = (state.rpm / MAX_RPM) * 42 * dt + hazardHeat;
     const cooling = (state.coolant / 100) * 32 * dt;
     state.temp = Math.max(20, Math.min(120, state.temp + heatGen - cooling));
 
-    const pressureGen = (state.rpm / MAX_RPM) * 28 * dt + (state.temp > 85 ? 10 * dt : 0);
+    const pressureGen = (state.rpm / MAX_RPM) * 28 * dt + (state.temp > 85 ? 10 * dt : 0) + hazardPressure;
     const venting = (state.vent / 100) * 35 * dt;
     state.pressure = Math.max(10, Math.min(120, state.pressure + pressureGen - venting));
 
