@@ -991,3 +991,54 @@
   from { opacity: 0.72; transform: scale(0.995); }
   to { opacity: 1; transform: scale(1.005); }
 }
+
+/* Level Result Overlay */
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(6, 4, 5, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.result-overlay[hidden] {
+  display: none;
+}
+
+.result-card {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  padding: 2rem 1.75rem;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #24191b, #140e0f);
+  border: 1px solid var(--border-ember);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(255, 77, 26, 0.18);
+}
+
+.result-title {
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+  color: var(--magma-hot);
+}
+
+.result-title.is-fail {
+  color: #ff4d4d;
+}
+
+.result-subtitle {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.5rem;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}

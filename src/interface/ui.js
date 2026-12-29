@@ -219,6 +219,29 @@ export function initInterface(engine) {
   const indOverload = document.getElementById("ind-overload");
   const hazardBanner = document.getElementById("hazard-banner");
   const hazardText = document.getElementById("hazard-text");
+  const resultOverlay = document.getElementById("level-result-overlay");
+  const resultTitle = document.getElementById("result-title");
+  const resultSubtitle = document.getElementById("result-subtitle");
+  const btnRetryLevel = document.getElementById("btn-retry-level");
+  const btnNextLevel = document.getElementById("btn-next-level");
+
+  if (btnRetryLevel) {
+    btnRetryLevel.addEventListener("click", () => {
+      if (resultOverlay) resultOverlay.hidden = true;
+      engine.onEnterCockpit(selectedLevelId);
+    });
+  }
+  if (btnNextLevel) {
+    btnNextLevel.addEventListener("click", () => {
+      if (resultOverlay) resultOverlay.hidden = true;
+      if (selectedLevelId < 5) selectedLevelId += 1;
+      renderLevelMap();
+      const active = levels.find((l) => l.id === selectedLevelId) || levels[0];
+      const gpLevelInfo = document.getElementById("gp-level-info");
+      if (gpLevelInfo) gpLevelInfo.textContent = `0${active.id} • ${active.name}`;
+      engine.onEnterCockpit(selectedLevelId);
+    });
+  }
 
   engine.onTick((st) => {
     const rpm = Math.round(st.rpm);
@@ -251,7 +274,25 @@ export function initInterface(engine) {
       const pct = Math.min(100, Math.round((st.holdProgress / st.holdRequired) * 100));
       gpObjectiveEl.textContent = st.completed
         ? "SECTOR COMPLETE!"
-        : `Hold ${st.targetMin.toLocaleString()}–${st.targetMax.toLocaleString()} RPM (${pct}%)`;
+        : `${st.objectiveLabel}: ${st.targetMin.toLocaleString()}–${st.targetMax.toLocaleString()} RPM (${pct}%)`;
+    }
+
+    if (resultOverlay) {
+      if (st.completed) {
+        resultOverlay.hidden = false;
+        resultTitle.textContent = "SECTOR COMPLETE";
+        resultTitle.className = "result-title";
+        resultSubtitle.textContent = `Objective achieved! Score: ${st.score}`;
+        if (btnNextLevel) btnNextLevel.hidden = st.levelId >= 5;
+      } else if (st.failed) {
+        resultOverlay.hidden = false;
+        resultTitle.textContent = "SECTOR FAILED";
+        resultTitle.className = "result-title is-fail";
+        resultSubtitle.textContent = `${st.failReason}. Adjust Coolant, Vent, and Gears to survive.`;
+        if (btnNextLevel) btnNextLevel.hidden = true;
+      } else {
+        resultOverlay.hidden = true;
+      }
     }
 
     if (indCore) indCore.className = `ind-light ${st.temp > 95 ? "is-danger" : st.temp > 75 ? "is-warn" : "is-ok"}`;

@@ -28,6 +28,9 @@ export function createGameEngine() {
     targetMin: 3500,
     targetMax: 5500,
     completed: false,
+    failed: false,
+    failReason: "",
+    objectiveLabel: "",
     hazardType: null,
     hazardPhase: "none", // "none" | "warning" | "active"
     hazardTimer: 0,
@@ -55,6 +58,8 @@ export function createGameEngine() {
     state.timeLeft = 90;
     state.holdProgress = 0;
     state.completed = false;
+    state.failed = false;
+    state.failReason = "";
     state.shadowRpm = 1200;
     state.shadowGear = 1;
     state.shadowSynced = false;
@@ -66,22 +71,29 @@ export function createGameEngine() {
     simTimeMs = 0;
 
     const bands = {
-      1: [3500, 5500, 12],
-      2: [4200, 5800, 15],
-      3: [4800, 6200, 18],
-      4: [5400, 6600, 20],
-      5: [6000, 7100, 22],
+      1: [3500, 5500, 12, 90, "Stabilize Forge"],
+      2: [4200, 5800, 15, 85, "Sync Molten Conduit"],
+      3: [4800, 6200, 18, 80, "Hold Vault Pressure"],
+      4: [5400, 6600, 20, 75, "Tame Eruption Engine"],
+      5: [6000, 7100, 22, 70, "Master Final Core Drive"],
     };
-    const [min, max, hold] = bands[levelId] || bands[1];
+    const [min, max, hold, timeLimit, label] = bands[levelId] || bands[1];
     state.targetMin = min;
     state.targetMax = max;
     state.holdRequired = hold;
+    state.timeLeft = timeLimit;
+    state.objectiveLabel = label;
   }
 
   function step(dt) {
-    if (!state.running || state.paused || state.completed) return;
+    if (!state.running || state.paused || state.completed || state.failed) return;
 
     state.timeLeft = Math.max(0, state.timeLeft - dt);
+    if (state.timeLeft <= 0) {
+      state.failed = true;
+      state.failReason = "TIME EXPIRED";
+      return;
+    }
     simTimeMs += dt * 1000;
 
     // Progressive Hazard Scheduler (fair 2.5s warning before activation)
@@ -141,6 +153,12 @@ export function createGameEngine() {
     const pressureGen = (state.rpm / MAX_RPM) * 28 * dt + (state.temp > 85 ? 10 * dt : 0) + hazardPressure;
     const venting = (state.vent / 100) * 35 * dt;
     state.pressure = Math.max(10, Math.min(120, state.pressure + pressureGen - venting));
+
+    if (state.temp >= 120 || state.pressure >= 120) {
+      state.failed = true;
+      state.failReason = state.temp >= 120 ? "CORE MELTDOWN" : "CHAMBER RUPTURE";
+      return;
+    }
 
     const inRpmBand = state.rpm >= state.targetMin && state.rpm <= state.targetMax;
     const shadowInBand = state.shadowRpm >= state.targetMin && state.shadowRpm <= state.targetMax;
