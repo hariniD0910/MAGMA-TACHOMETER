@@ -147,6 +147,52 @@ export function initInterface(engine) {
     });
   }
 
+  // Achievements System (saved in localStorage)
+  const ACH_KEY = "magma_tachometer_achievements";
+  const achievements = [
+    { id: "first_ignition", title: "First Ignition", desc: "Complete Sector 1: The Awakening Forge.", unlocked: false },
+    { id: "steady_hand", title: "Steady Hand", desc: "Complete a sector with Stability Bonus 400+.", unlocked: false },
+    { id: "shadow_master", title: "Shadow Master", desc: "Achieve Rank S on any volcanic sector.", unlocked: false },
+    { id: "forge_conqueror", title: "Forge Conqueror", desc: "Complete all 5 sectors and achieve Victory.", unlocked: false },
+  ];
+
+  function loadAchievements() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ACH_KEY) || "{}");
+      achievements.forEach((a) => {
+        if (saved[a.id]) a.unlocked = true;
+      });
+    } catch (_) {}
+  }
+
+  function saveAchievements() {
+    try {
+      const data = {};
+      achievements.forEach((a) => { data[a.id] = a.unlocked; });
+      localStorage.setItem(ACH_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function renderAchievements() {
+    const listEl = document.querySelector(".achievements-list");
+    if (!listEl) return;
+    listEl.innerHTML = achievements
+      .map(
+        (a) => `
+      <div class="achievement-item">
+        <span class="ach-badge">${a.unlocked ? "UNLOCKED" : "LOCKED"}</span>
+        <div>
+          <h4>${a.title}</h4>
+          <p>${a.desc}</p>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  loadAchievements();
+  renderAchievements();
+
   document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
 
   renderLevelMap();
@@ -354,6 +400,52 @@ export function initInterface(engine) {
     });
   }
 
+  // Achievements System (saved in localStorage)
+  const ACH_KEY = "magma_tachometer_achievements";
+  const achievements = [
+    { id: "first_ignition", title: "First Ignition", desc: "Complete Sector 1: The Awakening Forge.", unlocked: false },
+    { id: "steady_hand", title: "Steady Hand", desc: "Complete a sector with Stability Bonus 400+.", unlocked: false },
+    { id: "shadow_master", title: "Shadow Master", desc: "Achieve Rank S on any volcanic sector.", unlocked: false },
+    { id: "forge_conqueror", title: "Forge Conqueror", desc: "Complete all 5 sectors and achieve Victory.", unlocked: false },
+  ];
+
+  function loadAchievements() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ACH_KEY) || "{}");
+      achievements.forEach((a) => {
+        if (saved[a.id]) a.unlocked = true;
+      });
+    } catch (_) {}
+  }
+
+  function saveAchievements() {
+    try {
+      const data = {};
+      achievements.forEach((a) => { data[a.id] = a.unlocked; });
+      localStorage.setItem(ACH_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function renderAchievements() {
+    const listEl = document.querySelector(".achievements-list");
+    if (!listEl) return;
+    listEl.innerHTML = achievements
+      .map(
+        (a) => `
+      <div class="achievement-item">
+        <span class="ach-badge">${a.unlocked ? "UNLOCKED" : "LOCKED"}</span>
+        <div>
+          <h4>${a.title}</h4>
+          <p>${a.desc}</p>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  loadAchievements();
+  renderAchievements();
+
   document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
 
   renderLevelMap();
@@ -476,6 +568,52 @@ export function initInterface(engine) {
     });
   }
 
+  // Achievements System (saved in localStorage)
+  const ACH_KEY = "magma_tachometer_achievements";
+  const achievements = [
+    { id: "first_ignition", title: "First Ignition", desc: "Complete Sector 1: The Awakening Forge.", unlocked: false },
+    { id: "steady_hand", title: "Steady Hand", desc: "Complete a sector with Stability Bonus 400+.", unlocked: false },
+    { id: "shadow_master", title: "Shadow Master", desc: "Achieve Rank S on any volcanic sector.", unlocked: false },
+    { id: "forge_conqueror", title: "Forge Conqueror", desc: "Complete all 5 sectors and achieve Victory.", unlocked: false },
+  ];
+
+  function loadAchievements() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ACH_KEY) || "{}");
+      achievements.forEach((a) => {
+        if (saved[a.id]) a.unlocked = true;
+      });
+    } catch (_) {}
+  }
+
+  function saveAchievements() {
+    try {
+      const data = {};
+      achievements.forEach((a) => { data[a.id] = a.unlocked; });
+      localStorage.setItem(ACH_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function renderAchievements() {
+    const listEl = document.querySelector(".achievements-list");
+    if (!listEl) return;
+    listEl.innerHTML = achievements
+      .map(
+        (a) => `
+      <div class="achievement-item">
+        <span class="ach-badge">${a.unlocked ? "UNLOCKED" : "LOCKED"}</span>
+        <div>
+          <h4>${a.title}</h4>
+          <p>${a.desc}</p>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  loadAchievements();
+  renderAchievements();
+
   document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
 
   renderLevelMap();
@@ -505,6 +643,52 @@ export function initInterface(engine) {
       }
     });
   }
+
+  // Achievements System (saved in localStorage)
+  const ACH_KEY = "magma_tachometer_achievements";
+  const achievements = [
+    { id: "first_ignition", title: "First Ignition", desc: "Complete Sector 1: The Awakening Forge.", unlocked: false },
+    { id: "steady_hand", title: "Steady Hand", desc: "Complete a sector with Stability Bonus 400+.", unlocked: false },
+    { id: "shadow_master", title: "Shadow Master", desc: "Achieve Rank S on any volcanic sector.", unlocked: false },
+    { id: "forge_conqueror", title: "Forge Conqueror", desc: "Complete all 5 sectors and achieve Victory.", unlocked: false },
+  ];
+
+  function loadAchievements() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ACH_KEY) || "{}");
+      achievements.forEach((a) => {
+        if (saved[a.id]) a.unlocked = true;
+      });
+    } catch (_) {}
+  }
+
+  function saveAchievements() {
+    try {
+      const data = {};
+      achievements.forEach((a) => { data[a.id] = a.unlocked; });
+      localStorage.setItem(ACH_KEY, JSON.stringify(data));
+    } catch (_) {}
+  }
+
+  function renderAchievements() {
+    const listEl = document.querySelector(".achievements-list");
+    if (!listEl) return;
+    listEl.innerHTML = achievements
+      .map(
+        (a) => `
+      <div class="achievement-item">
+        <span class="ach-badge">${a.unlocked ? "UNLOCKED" : "LOCKED"}</span>
+        <div>
+          <h4>${a.title}</h4>
+          <p>${a.desc}</p>
+        </div>
+      </div>`
+      )
+      .join("");
+  }
+
+  loadAchievements();
+  renderAchievements();
 
   document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
 

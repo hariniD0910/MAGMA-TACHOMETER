@@ -90,5 +90,11 @@ export function createAudioSystem() {
       playTone(440, 0.15, "triangle", 0.15);
       setTimeout(() => playTone(660, 0.25, "triangle", 0.15), 120);
     },
+    playVictory() {
+      playTone(440, 0.16, "triangle", 0.16);
+      setTimeout(() => playTone(554, 0.16, "triangle", 0.16), 130);
+      setTimeout(() => playTone(659, 0.18, "triangle", 0.18), 260);
+      setTimeout(() => playTone(880, 0.35, "triangle", 0.2), 400);
+    },
   };
 }
