@@ -30,7 +30,7 @@ export function initInterface(engine) {
     stateBadge.textContent = screens[targetKey].badge;
 
     if (targetKey === "cockpit") {
-      engine.onEnterCockpit();
+      engine.onEnterCockpit(selectedLevelId);
     } else if (prev === "cockpit") {
       engine.onExitCockpit();
     }
@@ -120,20 +120,22 @@ export function initInterface(engine) {
     btn.addEventListener("click", () => {
       gearBtns.forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
+      engine.setGear(Number(btn.dataset.gear));
     });
   });
 
   const levers = [
-    { input: "lever-throttle", output: "val-throttle" },
-    { input: "lever-coolant", output: "val-coolant" },
-    { input: "lever-vent", output: "val-vent" },
+    { input: "lever-throttle", output: "val-throttle", key: "throttle" },
+    { input: "lever-coolant", output: "val-coolant", key: "coolant" },
+    { input: "lever-vent", output: "val-vent", key: "vent" },
   ];
-  levers.forEach(({ input, output }) => {
+  levers.forEach(({ input, output, key }) => {
     const el = document.getElementById(input);
     const out = document.getElementById(output);
     if (el && out) {
       el.addEventListener("input", () => {
         out.textContent = `${el.value}%`;
+        engine.setLever(key, el.value);
       });
     }
   });
@@ -143,10 +145,54 @@ export function initInterface(engine) {
   if (btnPause) {
     btnPause.addEventListener("click", () => {
       isPaused = !isPaused;
+      engine.setPaused(isPaused);
       btnPause.textContent = isPaused ? "Resume" : "Pause";
       stateBadge.textContent = isPaused ? "PAUSED" : "COCKPIT";
     });
   }
+
+  const tachNeedle = document.getElementById("tach-needle");
+  const rpmValueEl = document.getElementById("rpm-value");
+  const gpTimerEl = document.getElementById("gp-timer");
+  const gpScoreEl = document.getElementById("gp-score");
+  const gpObjectiveEl = document.getElementById("gp-objective");
+  const indCore = document.getElementById("ind-core");
+  const indPressure = document.getElementById("ind-pressure");
+  const indValve = document.getElementById("ind-valve");
+  const indOverload = document.getElementById("ind-overload");
+
+  engine.onTick((st) => {
+    const rpm = Math.round(st.rpm);
+    const angle = -120 + (rpm / 8000) * 240;
+    if (tachNeedle) tachNeedle.style.setProperty("--needle-angle", `${angle}deg`);
+    if (rpmValueEl) rpmValueEl.textContent = String(rpm).padStart(4, "0");
+
+    if (gpTimerEl) {
+      const mins = Math.floor(st.timeLeft / 60);
+      const secs = Math.floor(st.timeLeft % 60);
+      gpTimerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+    if (gpScoreEl) gpScoreEl.textContent = String(st.score).padStart(5, "0");
+    if (gpObjectiveEl) {
+      const pct = Math.min(100, Math.round((st.holdProgress / st.holdRequired) * 100));
+      gpObjectiveEl.textContent = st.completed
+        ? "SECTOR COMPLETE!"
+        : `Hold ${st.targetMin.toLocaleString()}–${st.targetMax.toLocaleString()} RPM (${pct}%)`;
+    }
+
+    if (indCore) indCore.className = `ind-light ${st.temp > 95 ? "is-danger" : st.temp > 75 ? "is-warn" : "is-ok"}`;
+    if (indPressure) indPressure.className = `ind-light ${st.pressure > 95 ? "is-danger" : st.pressure > 75 ? "is-warn" : "is-ok"}`;
+    if (indValve) indValve.className = `ind-light ${st.vent > 25 ? "is-ok" : "is-warn"}`;
+    if (indOverload) indOverload.className = `ind-light ${st.temp > 95 || st.pressure > 95 ? "is-danger" : ""}`;
+  });
+
+  engine.onComplete((st) => {
+    const lvl = levels.find((l) => l.id === st.levelId);
+    if (lvl) lvl.status = "completed";
+    const next = levels.find((l) => l.id === st.levelId + 1);
+    if (next && next.status === "locked") next.status = "unlocked";
+    renderLevelMap();
+  });
 
   renderLevelMap();
 }
