@@ -41,16 +41,115 @@
         </nav>
       </section>
 
-      <!-- Menu Sub-Panel Modal -->
-      <div id="menu-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-        <div class="modal-panel">
-          <div class="modal-header">
-            <h3 id="modal-title" class="modal-title">Panel</h3>
-            <button id="btn-close-modal" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <!-- Levels Select Screen -->
+      <section id="screen-levels" class="screen sub-screen" aria-label="Levels Select">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Levels Select</h2>
+            <button class="btn btn-secondary btn-back-menu" type="button">Back to Main Menu</button>
           </div>
-          <div id="modal-body" class="modal-body"></div>
+          <div class="levels-grid">
+            <div class="level-card">
+              <span class="level-tag">SECTOR 01</span>
+              <h3>Basalt Foundry</h3>
+              <p>Baseline thermal pressure. Ideal for calibration.</p>
+            </div>
+            <div class="level-card">
+              <span class="level-tag">SECTOR 02</span>
+              <h3>Magma Conduit</h3>
+              <p>Rising core surges and unstable vents.</p>
+            </div>
+            <div class="level-card">
+              <span class="level-tag">SECTOR 03</span>
+              <h3>Obsidian Crucible</h3>
+              <p>Extreme RPM load. Zero margin for error.</p>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <!-- Settings Screen -->
+      <section id="screen-settings" class="screen sub-screen" aria-label="Settings">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Settings</h2>
+            <button class="btn btn-secondary btn-back-menu" type="button">Back to Main Menu</button>
+          </div>
+          <div class="settings-list">
+            <label class="setting-row">
+              <span>Master Volume</span>
+              <input id="setting-volume" type="range" min="0" max="100" value="80" />
+            </label>
+            <label class="setting-row">
+              <span>Volcanic Sparks &amp; Smoke</span>
+              <input id="setting-fx" type="checkbox" checked />
+            </label>
+            <label class="setting-row">
+              <span>HUD Glow Effects</span>
+              <input id="setting-glow" type="checkbox" checked />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Play Screen -->
+      <section id="screen-how-to-play" class="screen sub-screen" aria-label="How to Play">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">How to Play</h2>
+            <button class="btn btn-secondary btn-back-menu" type="button">Back to Main Menu</button>
+          </div>
+          <ul class="guide-list">
+            <li><strong>Monitor the Tachometer:</strong> Keep RPM within the safe thermal band.</li>
+            <li><strong>Vent Excess Heat:</strong> Release pressure before the core hits redline.</li>
+            <li><strong>Survive Surges:</strong> React to volcanic machinery spikes to earn higher scores.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Achievements Screen -->
+      <section id="screen-achievements" class="screen sub-screen" aria-label="Achievements">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Achievements</h2>
+            <button class="btn btn-secondary btn-back-menu" type="button">Back to Main Menu</button>
+          </div>
+          <div class="achievements-list">
+            <div class="achievement-item">
+              <span class="ach-badge">LOCKED</span>
+              <div>
+                <h4>First Ignition</h4>
+                <p>Enter the cockpit and spin up the Magma Tachometer.</p>
+              </div>
+            </div>
+            <div class="achievement-item">
+              <span class="ach-badge">LOCKED</span>
+              <div>
+                <h4>Steady Hand</h4>
+                <p>Hold optimal thermal pressure for 30 seconds.</p>
+              </div>
+            </div>
+            <div class="achievement-item">
+              <span class="ach-badge">LOCKED</span>
+              <div>
+                <h4>Forge Master</h4>
+                <p>Complete all volcanic industrial sectors.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quit Screen -->
+      <section id="screen-quit" class="screen sub-screen" aria-label="Quit">
+        <div class="panel-card panel-compact">
+          <h2 class="panel-title">Exit Forge?</h2>
+          <p class="subtitle">Thank you for playing MAGMA TACHOMETER. You can close this tab or return to the main menu.</p>
+          <div class="panel-actions">
+            <button class="btn btn-primary btn-back-menu" type="button">Return to Main Menu</button>
+          </div>
+        </div>
+      </section>
 
       <!-- Cockpit / Gauge Interface (No Gameplay Yet) -->
       <section id="screen-cockpit" class="screen" aria-label="Cockpit Interface">

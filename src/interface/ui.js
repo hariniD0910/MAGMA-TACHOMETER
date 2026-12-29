@@ -1,88 +1,59 @@
 /**
  * Interface controller for MAGMA TACHOMETER.
- * Handles main menu navigation, modal panels, and screen transitions.
+ * Connects every main menu button to its dedicated screen with smooth transitions
+ * and working navigation back to the main menu.
  */
 export function initInterface(engine) {
-  const screenTitle = document.getElementById("screen-title");
-  const screenCockpit = document.getElementById("screen-cockpit");
   const stateBadge = document.getElementById("game-state-badge");
 
-  const btnStartGame = document.getElementById("btn-start-game");
-  const btnLevels = document.getElementById("btn-levels");
-  const btnSettings = document.getElementById("btn-settings");
-  const btnHowToPlay = document.getElementById("btn-how-to-play");
-  const btnAchievements = document.getElementById("btn-achievements");
-  const btnQuit = document.getElementById("btn-quit");
-  const btnBackTitle = document.getElementById("btn-back-title");
+  const screens = {
+    title: { el: document.getElementById("screen-title"), badge: "MAIN MENU" },
+    cockpit: { el: document.getElementById("screen-cockpit"), badge: "COCKPIT" },
+    levels: { el: document.getElementById("screen-levels"), badge: "LEVELS" },
+    settings: { el: document.getElementById("screen-settings"), badge: "SETTINGS" },
+    howToPlay: { el: document.getElementById("screen-how-to-play"), badge: "HOW TO PLAY" },
+    achievements: { el: document.getElementById("screen-achievements"), badge: "ACHIEVEMENTS" },
+    quit: { el: document.getElementById("screen-quit"), badge: "EXIT" },
+  };
 
-  const modal = document.getElementById("menu-modal");
-  const modalTitle = document.getElementById("modal-title");
-  const modalBody = document.getElementById("modal-body");
-  const btnCloseModal = document.getElementById("btn-close-modal");
+  let currentScreen = "title";
 
-  function showScreen(target) {
-    screenTitle.classList.toggle("screen-active", target === "title");
-    screenCockpit.classList.toggle("screen-active", target === "cockpit");
-    stateBadge.textContent = target === "cockpit" ? "PREVIEW" : "STANDBY";
+  function showScreen(targetKey) {
+    if (!screens[targetKey]) return;
+    const prev = currentScreen;
+    currentScreen = targetKey;
+
+    Object.entries(screens).forEach(([key, screen]) => {
+      screen.el.classList.toggle("screen-active", key === targetKey);
+    });
+
+    stateBadge.textContent = screens[targetKey].badge;
+
+    if (targetKey === "cockpit") {
+      engine.onEnterCockpit();
+    } else if (prev === "cockpit") {
+      engine.onExitCockpit();
+    }
   }
 
-  function openModal(title, htmlContent) {
-    modalTitle.textContent = title;
-    modalBody.innerHTML = htmlContent;
-    modal.hidden = false;
-  }
+  // Main menu buttons
+  document.getElementById("btn-start-game").addEventListener("click", () => showScreen("cockpit"));
+  document.getElementById("btn-levels").addEventListener("click", () => showScreen("levels"));
+  document.getElementById("btn-settings").addEventListener("click", () => showScreen("settings"));
+  document.getElementById("btn-how-to-play").addEventListener("click", () => showScreen("howToPlay"));
+  document.getElementById("btn-achievements").addEventListener("click", () => showScreen("achievements"));
+  document.getElementById("btn-quit").addEventListener("click", () => showScreen("quit"));
 
-  function closeModal() {
-    modal.hidden = true;
-  }
-
-  btnStartGame.addEventListener("click", () => {
-    showScreen("cockpit");
-    engine.onEnterCockpit();
+  // Back to Main Menu buttons (on cockpit and all sub-screens)
+  document.getElementById("btn-back-title").addEventListener("click", () => showScreen("title"));
+  document.querySelectorAll(".btn-back-menu").forEach((btn) => {
+    btn.addEventListener("click", () => showScreen("title"));
   });
 
-  btnLevels.addEventListener("click", () => {
-    openModal(
-      "Levels Select",
-      "<p>Sector selection will appear here once gameplay levels are implemented.</p>"
-    );
-  });
-
-  btnSettings.addEventListener("click", () => {
-    openModal(
-      "Settings",
-      "<p>Audio, visual effects, and control bindings will be configured here.</p>"
-    );
-  });
-
-  btnHowToPlay.addEventListener("click", () => {
-    openModal(
-      "How to Play",
-      "<p>Monitor the Magma Tachometer, regulate thermal pressure, and prevent core overload.</p>"
-    );
-  });
-
-  btnAchievements.addEventListener("click", () => {
-    openModal(
-      "Achievements",
-      "<p>Forge milestones and survival badges will be tracked here.</p>"
-    );
-  });
-
-  btnQuit.addEventListener("click", () => {
-    openModal(
-      "Quit",
-      "<p>Session ended. You may close this browser tab to exit.</p>"
-    );
-  });
-
-  btnCloseModal.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  btnBackTitle.addEventListener("click", () => {
-    showScreen("title");
-    engine.onExitCockpit();
+  // Escape key returns to Main Menu from any sub-screen
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && currentScreen !== "title") {
+      showScreen("title");
+    }
   });
 }
