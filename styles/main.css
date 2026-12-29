@@ -1,0 +1,37 @@
+:root {
+  --bg-obsidian: #0d0a0b;
+  --bg-basalt: #181214;
+  --bg-panel: #22181b;
+  --border-ember: #3d2420;
+  --magma-core: #ff4d1a;
+  --magma-glow: #ff8c24;
+  --magma-hot: #ffd166;
+  --text-primary: #f7efe8;
+  --text-muted: #a6938c;
+  --font-display: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  overflow: hidden;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: radial-gradient(circle at 50% 60%, #2a120d 0%, var(--bg-obsidian) 70%);
+}

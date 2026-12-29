@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAGMA TACHOMETER</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/interface.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top HUD Bar -->
+    <header class="hud-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>MAGMA TACHOMETER</h1>
+      </div>
+      <div class="hud-status">
+        <span class="status-badge" id="game-state-badge">STANDBY</span>
+      </div>
+    </header>
+
+    <!-- Main Viewport / Interface -->
+    <main class="viewport">
+      <!-- Title / Start Overlay -->
+      <section id="screen-title" class="screen screen-active" aria-label="Title Screen">
+        <div class="title-card">
+          <p class="eyebrow">THERMAL PRESSURE SYSTEM</p>
+          <h2 class="game-title">MAGMA TACHOMETER</h2>
+          <p class="subtitle">Project shell &amp; interface ready. Gameplay not yet implemented.</p>
+          <div class="actions">
+            <button id="btn-enter-cockpit" class="btn btn-primary" type="button">Enter Cockpit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cockpit / Gauge Interface (No Gameplay Yet) -->
+      <section id="screen-cockpit" class="screen" aria-label="Cockpit Interface">
+        <div class="cockpit-panel">
+          <div class="gauge-frame">
+            <div class="gauge-ring">
+              <div class="gauge-ticks" aria-hidden="true"></div>
+              <div id="tach-needle" class="gauge-needle" style="--needle-angle: -120deg;"></div>
+              <div class="gauge-hub"></div>
+              <div class="gauge-readout">
+                <span id="rpm-value" class="readout-value">0000</span>
+                <span class="readout-unit">RPM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cockpit-controls">
+            <p class="placeholder-note">Gameplay systems offline. Interface preview mode.</p>
+            <button id="btn-back-title" class="btn btn-secondary" type="button">Return to Title</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

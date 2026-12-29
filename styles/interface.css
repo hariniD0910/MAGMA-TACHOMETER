@@ -1,0 +1,220 @@
+/* HUD Bar */
+.hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.5rem;
+  background-color: rgba(24, 18, 20, 0.85);
+  border-bottom: 1px solid var(--border-ember);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--magma-core);
+  box-shadow: 0 0 10px var(--magma-core);
+}
+
+.brand h1 {
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border-ember);
+  border-radius: 4px;
+  color: var(--magma-glow);
+  background: rgba(255, 77, 26, 0.08);
+}
+
+/* Viewport & Screens */
+.viewport {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 720px;
+}
+
+.screen-active {
+  display: flex;
+  justify-content: center;
+}
+
+/* Title Card */
+.title-card {
+  width: 100%;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-ember);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 77, 26, 0.08);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--magma-glow);
+  margin-bottom: 0.75rem;
+}
+
+.game-title {
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(180deg, var(--magma-hot) 0%, var(--magma-core) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.8rem 1.75rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--magma-core), var(--magma-glow));
+  color: #140907;
+  box-shadow: 0 0 18px rgba(255, 77, 26, 0.35);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 26px rgba(255, 140, 36, 0.55);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-ember);
+}
+
+.btn-secondary:hover {
+  border-color: var(--magma-glow);
+}
+
+/* Cockpit & Tachometer Gauge Shell */
+.cockpit-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  width: 100%;
+}
+
+.gauge-frame {
+  padding: 1.25rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #24181a, #120c0e);
+  border: 2px solid var(--border-ember);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(255, 77, 26, 0.12);
+}
+
+.gauge-ring {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #1b1214 55%, #0d0809 100%);
+  border: 2px solid rgba(255, 140, 36, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-needle {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 4px;
+  height: 98px;
+  background: linear-gradient(to top, var(--magma-core), var(--magma-hot));
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(var(--needle-angle, -120deg));
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 0 12px var(--magma-core);
+  transition: transform 0.25s ease-out;
+}
+
+.gauge-hub {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--magma-glow);
+  border: 3px solid #181214;
+  z-index: 2;
+}
+
+.gauge-readout {
+  position: absolute;
+  bottom: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-mono);
+}
+
+.readout-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.08em;
+}
+
+.readout-unit {
+  font-size: 0.7rem;
+  color: var(--magma-glow);
+  letter-spacing: 0.18em;
+}
+
+.cockpit-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.placeholder-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
