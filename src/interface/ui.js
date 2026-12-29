@@ -207,6 +207,7 @@ export function initInterface(engine) {
 
   const tachNeedle = document.getElementById("tach-needle");
   const rpmValueEl = document.getElementById("rpm-value");
+  const gaugeRingEl = document.querySelector(".gauge-ring");
   const gpTimerEl = document.getElementById("gp-timer");
   const gpScoreEl = document.getElementById("gp-score");
   const gpObjectiveEl = document.getElementById("gp-objective");
@@ -218,8 +219,16 @@ export function initInterface(engine) {
   engine.onTick((st) => {
     const rpm = Math.round(st.rpm);
     const angle = -120 + (rpm / 8000) * 240;
+    const zone = rpm >= 6500 ? "zone-critical" : rpm >= 4600 ? "zone-warning" : "zone-safe";
+
     if (tachNeedle) tachNeedle.style.setProperty("--needle-angle", `${angle}deg`);
-    if (rpmValueEl) rpmValueEl.textContent = String(rpm).padStart(4, "0");
+    if (rpmValueEl) {
+      rpmValueEl.textContent = String(rpm).padStart(4, "0");
+      rpmValueEl.className = `readout-value ${zone}`;
+    }
+    if (gaugeRingEl) {
+      gaugeRingEl.className = `gauge-ring ${zone}`;
+    }
 
     if (gpTimerEl) {
       const mins = Math.floor(st.timeLeft / 60);
