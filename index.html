@@ -106,13 +106,17 @@
               <input id="setting-volume" type="range" min="0" max="100" value="80" />
             </label>
             <label class="setting-row">
-              <span>Volcanic Sparks &amp; Smoke</span>
-              <input id="setting-fx" type="checkbox" checked />
+              <span>Ambient Forge Music</span>
+              <input id="setting-music" type="checkbox" checked />
             </label>
             <label class="setting-row">
-              <span>HUD Glow Effects</span>
-              <input id="setting-glow" type="checkbox" checked />
+              <span>Sound Effects (SFX)</span>
+              <input id="setting-sfx" type="checkbox" checked />
             </label>
+            <div class="setting-row">
+              <span>Fullscreen Mode</span>
+              <button id="btn-fullscreen" class="btn btn-secondary btn-sm" type="button">Toggle Fullscreen</button>
+            </div>
           </div>
           <!-- Pause Menu Overlay -->
           <div id="pause-overlay" class="result-overlay" hidden>
@@ -151,9 +155,11 @@
             <button class="btn btn-secondary btn-back-menu" type="button">Back to Main Menu</button>
           </div>
           <ul class="guide-list">
-            <li><strong>Monitor the Tachometer:</strong> Keep RPM within the safe thermal band.</li>
-            <li><strong>Vent Excess Heat:</strong> Release pressure before the core hits redline.</li>
-            <li><strong>Survive Surges:</strong> React to volcanic machinery spikes to earn higher scores.</li>
+            <li><strong>Gears (G1–G4 / Keys 1–4, Q, E):</strong> Higher gears multiply your RPM output for the same throttle, but generate more heat.</li>
+            <li><strong>Levers (Mouse / W-S, A-D, Z-C):</strong> Use <em>Throttle</em> to raise speed, <em>Coolant</em> to lower Core Temp, and <em>Vent</em> to release Pressure.</li>
+            <li><strong>Magma Tachometer:</strong> Shows live RPM with <em>Safe</em> (green), <em>Warning</em> (amber), and <em>Critical</em> (red) ranges.</li>
+            <li><strong>3-Second Delayed Shadow:</strong> The violet needle replays your exact RPM from 3.0 seconds ago. Keep both needles in the target band to score!</li>
+            <li><strong>Volcanic Hazards:</strong> Watch for 2.5s warning banners before surges, eruptions, or fractures hit, and counter with Coolant, Vent, or Gear shifts.</li>
           </ul>
           <!-- Pause Menu Overlay -->
           <div id="pause-overlay" class="result-overlay" hidden>

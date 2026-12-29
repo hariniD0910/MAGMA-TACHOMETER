@@ -1,9 +1,12 @@
+import { createAudioSystem } from "./audio.js";
+
 /**
  * Interface controller for MAGMA TACHOMETER.
  * Connects every main menu button to its dedicated screen with smooth transitions
  * and working navigation back to the main menu.
  */
 export function initInterface(engine) {
+  const audio = createAudioSystem();
   const stateBadge = document.getElementById("game-state-badge");
 
   const screens = {
@@ -119,7 +122,34 @@ export function initInterface(engine) {
       btn.addEventListener("click", () => {
         if (lvl.status === "locked") return;
         selectedLevelId = lvl.id;
-        renderLevelMap();
+        // Settings: Volume, Music, SFX, Fullscreen
+  const settingVolume = document.getElementById("setting-volume");
+  const settingMusic = document.getElementById("setting-music");
+  const settingSfx = document.getElementById("setting-sfx");
+  const btnFullscreen = document.getElementById("btn-fullscreen");
+
+  if (settingVolume) {
+    settingVolume.addEventListener("input", () => audio.setVolume(Number(settingVolume.value)));
+  }
+  if (settingMusic) {
+    settingMusic.addEventListener("change", () => audio.setMusicEnabled(settingMusic.checked));
+  }
+  if (settingSfx) {
+    settingSfx.addEventListener("change", () => audio.setSfxEnabled(settingSfx.checked));
+  }
+  if (btnFullscreen) {
+    btnFullscreen.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+  }
+
+  document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
+
+  renderLevelMap();
       });
 
       mapNodesEl.appendChild(btn);
@@ -154,6 +184,7 @@ export function initInterface(engine) {
       }
     });
     engine.setGear(clamped);
+    audio.playGear();
   }
 
   gearBtns.forEach((btn) => {
@@ -183,6 +214,7 @@ export function initInterface(engine) {
     }
     if (out) out.textContent = `${clamped}%`;
     engine.setLever(key, clamped);
+    audio.playLever();
   }
 
   levers.forEach(({ input, key }) => {
@@ -297,7 +329,34 @@ export function initInterface(engine) {
     btnNextLevel.addEventListener("click", () => {
       if (resultOverlay) resultOverlay.hidden = true;
       if (selectedLevelId < 5) selectedLevelId += 1;
-      renderLevelMap();
+      // Settings: Volume, Music, SFX, Fullscreen
+  const settingVolume = document.getElementById("setting-volume");
+  const settingMusic = document.getElementById("setting-music");
+  const settingSfx = document.getElementById("setting-sfx");
+  const btnFullscreen = document.getElementById("btn-fullscreen");
+
+  if (settingVolume) {
+    settingVolume.addEventListener("input", () => audio.setVolume(Number(settingVolume.value)));
+  }
+  if (settingMusic) {
+    settingMusic.addEventListener("change", () => audio.setMusicEnabled(settingMusic.checked));
+  }
+  if (settingSfx) {
+    settingSfx.addEventListener("change", () => audio.setSfxEnabled(settingSfx.checked));
+  }
+  if (btnFullscreen) {
+    btnFullscreen.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+  }
+
+  document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
+
+  renderLevelMap();
       const active = levels.find((l) => l.id === selectedLevelId) || levels[0];
       const gpLevelInfo = document.getElementById("gp-level-info");
       if (gpLevelInfo) gpLevelInfo.textContent = `0${active.id} • ${active.name}`;
@@ -392,8 +451,62 @@ export function initInterface(engine) {
     const next = levels.find((l) => l.id === st.levelId + 1);
     if (next && next.status === "locked") next.status = "unlocked";
     saveProgress();
-    renderLevelMap();
+    // Settings: Volume, Music, SFX, Fullscreen
+  const settingVolume = document.getElementById("setting-volume");
+  const settingMusic = document.getElementById("setting-music");
+  const settingSfx = document.getElementById("setting-sfx");
+  const btnFullscreen = document.getElementById("btn-fullscreen");
+
+  if (settingVolume) {
+    settingVolume.addEventListener("input", () => audio.setVolume(Number(settingVolume.value)));
+  }
+  if (settingMusic) {
+    settingMusic.addEventListener("change", () => audio.setMusicEnabled(settingMusic.checked));
+  }
+  if (settingSfx) {
+    settingSfx.addEventListener("change", () => audio.setSfxEnabled(settingSfx.checked));
+  }
+  if (btnFullscreen) {
+    btnFullscreen.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+  }
+
+  document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
+
+  renderLevelMap();
   });
+
+  // Settings: Volume, Music, SFX, Fullscreen
+  const settingVolume = document.getElementById("setting-volume");
+  const settingMusic = document.getElementById("setting-music");
+  const settingSfx = document.getElementById("setting-sfx");
+  const btnFullscreen = document.getElementById("btn-fullscreen");
+
+  if (settingVolume) {
+    settingVolume.addEventListener("input", () => audio.setVolume(Number(settingVolume.value)));
+  }
+  if (settingMusic) {
+    settingMusic.addEventListener("change", () => audio.setMusicEnabled(settingMusic.checked));
+  }
+  if (settingSfx) {
+    settingSfx.addEventListener("change", () => audio.setSfxEnabled(settingSfx.checked));
+  }
+  if (btnFullscreen) {
+    btnFullscreen.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+  }
+
+  document.addEventListener("pointerdown", () => audio.unlock(), { once: true });
 
   renderLevelMap();
 }
