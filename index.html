@@ -23,17 +23,34 @@
 
     <!-- Main Viewport / Interface -->
     <main class="viewport">
-      <!-- Title / Start Overlay -->
-      <section id="screen-title" class="screen screen-active" aria-label="Title Screen">
-        <div class="title-card">
-          <p class="eyebrow">THERMAL PRESSURE SYSTEM</p>
+      <!-- Cinematic Full-Screen Main Menu -->
+      <section id="screen-title" class="screen screen-active menu-fullscreen" aria-label="Main Menu">
+        <div class="menu-hero">
+          <p class="eyebrow">VOLCANIC INDUSTRIAL PRESSURE SYSTEM</p>
           <h2 class="game-title">MAGMA TACHOMETER</h2>
-          <p class="subtitle">Project shell &amp; interface ready. Gameplay not yet implemented.</p>
-          <div class="actions">
-            <button id="btn-enter-cockpit" class="btn btn-primary" type="button">Enter Cockpit</button>
-          </div>
+          <p class="subtitle">Master the thermal core. Balance pressure before the forge erupts.</p>
         </div>
+
+        <nav class="menu-nav" aria-label="Main Menu Navigation">
+          <button id="btn-start-game" class="menu-btn menu-btn-primary" type="button">Start Game</button>
+          <button id="btn-levels" class="menu-btn" type="button">Levels Select</button>
+          <button id="btn-settings" class="menu-btn" type="button">Settings</button>
+          <button id="btn-how-to-play" class="menu-btn" type="button">How to Play</button>
+          <button id="btn-achievements" class="menu-btn" type="button">Achievements</button>
+          <button id="btn-quit" class="menu-btn menu-btn-danger" type="button">Quit</button>
+        </nav>
       </section>
+
+      <!-- Menu Sub-Panel Modal -->
+      <div id="menu-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-panel">
+          <div class="modal-header">
+            <h3 id="modal-title" class="modal-title">Panel</h3>
+            <button id="btn-close-modal" class="modal-close" type="button" aria-label="Close">&times;</button>
+          </div>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+      </div>
 
       <!-- Cockpit / Gauge Interface (No Gameplay Yet) -->
       <section id="screen-cockpit" class="screen" aria-label="Cockpit Interface">
